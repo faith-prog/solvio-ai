@@ -253,7 +253,7 @@ export function CaseQueuePage() {
                 ) : (
                   <Link
                     to="/cases/new"
-                    className="inline-flex min-h-[44px] items-center rounded bg-[#1D6F63] px-4 text-sm font-semibold text-white"
+                    className="work-primary text-sm"
                   >
                     + Buat Case Pertama
                   </Link>
@@ -282,7 +282,7 @@ export function CaseQueuePage() {
                         <td className="px-4 py-3 align-top font-semibold tabular-nums whitespace-nowrap">
                           <Link
                             to={`/cases/${item.id}`}
-                            className="text-[#1D6F63] underline-offset-2 hover:underline"
+                            className="text-[#7B2F24] underline-offset-2 hover:underline"
                           >
                             {item.caseNumber}
                           </Link>

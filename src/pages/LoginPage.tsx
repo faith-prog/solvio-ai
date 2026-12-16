@@ -115,7 +115,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@perusahaan.local"
-              className="mt-1.5 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20] placeholder:text-[#6B7280] focus:border-[#1D6F63]"
+              className="mt-1.5 block w-full min-h-[44px] rounded border border-[#B89169] bg-white px-3 py-2 text-sm text-[#2E211A] placeholder:text-[#6B5848] focus:border-[#7D5232]"
             />
           </div>
 
@@ -131,7 +131,7 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Masukkan kata sandi"
-              className="mt-1.5 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20] placeholder:text-[#6B7280] focus:border-[#1D6F63]"
+              className="mt-1.5 block w-full min-h-[44px] rounded border border-[#B89169] bg-white px-3 py-2 text-sm text-[#2E211A] placeholder:text-[#6B5848] focus:border-[#7D5232]"
             />
           </div>
 

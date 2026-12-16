@@ -2,15 +2,19 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-canvas: #F5F1E8;
-  --color-surface: #FFFDF8;
-  --color-surface-muted: #EDE7DA;
-  --color-border: #DFD7C7;
-  --color-border-strong: #BEB39F;
-  --color-ink: #172D29;
-  --color-ink-muted: #4D5B52;
-  --color-accent: #A23C28;
-  --color-accent-hover: #812C1E;
+  --font-display: Georgia, "Times New Roman", serif;
+  --color-canvas: #E9D9C5;
+  --color-surface: #FFF9F0;
+  --color-surface-muted: #F1E4D2;
+  --color-border: #D7BE9E;
+  --color-border-strong: #B89169;
+  --color-ink: #2E211A;
+  --color-ink-muted: #6B5848;
+  --color-accent: #9B3D2E;
+  --color-accent-hover: #7B2F24;
+  --color-wood-walnut: #3A241A;
+  --color-wood-oak: #7D5232;
+  --color-wood-brass: #B58A4A;
   --color-kito-fur: #B57644;
   --color-kito-cream: #F6E8D5;
   --color-kito-amber: #F5B82E;
@@ -20,11 +24,11 @@
 }
 
 :root {
-  --work-rule: #c9bfac;
-  --work-tint: #e9dfcf;
+  --work-rule: #cdb394;
+  --work-tint: #ead6bd;
   --work-ease: cubic-bezier(.19, 1, .22, 1);
-  --work-deep: #142d27;
-  --work-light: #f5ead2;
+  --work-deep: #3a241a;
+  --work-light: #f3e4c9;
 }
 
 @layer base {
@@ -32,6 +36,7 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-canvas);
+    background-image: repeating-linear-gradient(96deg, rgb(92 57 30 / .035) 0 1px, transparent 1px 19px), linear-gradient(135deg, rgb(255 255 255 / .2), transparent 44%);
     font-variant-numeric: tabular-nums;
   }
 
@@ -64,6 +69,7 @@
 
 @layer components {
   .work-title {
+    font-family: var(--font-display);
     font-size: clamp(2.28rem, 1.45rem + 3.3vw, 5.6rem);
     line-height: .98;
     letter-spacing: -.068em;
@@ -154,19 +160,25 @@
   }
 
   .work-shell { min-height: 100dvh; }
-  .work-rail { background: var(--work-deep); color: var(--work-light); }
-  .work-rail-action:focus-visible, .work-rail .work-nav:focus-visible { outline-color: #f1c18a; }
+  .work-rail,
   .work-plate {
-    background: var(--work-deep);
+    background-color: var(--work-deep);
+    background-image:
+      linear-gradient(105deg, rgb(255 235 199 / .06), transparent 35%, rgb(0 0 0 / .13)),
+      repeating-linear-gradient(94deg, transparent 0 16px, rgb(255 220 173 / .035) 17px 18px, transparent 19px 43px),
+      repeating-linear-gradient(178deg, rgb(24 12 7 / .08) 0 1px, transparent 1px 9px);
     color: var(--work-light);
   }
-  .work-rail-note { color: #c3cdb7; }
+  .work-rail { border-inline-end: 1px solid #6b472c; }
+  .work-rail-action:focus-visible, .work-rail .work-nav:focus-visible { outline-color: #f1c18a; }
+  .work-rail-note { color: #dec7a5; }
   .work-rail-action { color: var(--work-light); }
-  .work-rail-action:hover, .work-rail-action[aria-expanded='true'] { background: #29463b; }
-  .work-rail nav[aria-label='Navigasi utama'] .work-nav:not([aria-current]):hover { background: #29463b; }
+  .work-rail-action:hover, .work-rail-action[aria-expanded='true'] { background: #5b3a26; }
+  .work-rail nav[aria-label='Navigasi utama'] .work-nav:not([aria-current]):hover { background: #5b3a26; }
 
   .work-login { grid-template-columns: minmax(0, 1fr); }
   .work-login-title {
+    font-family: var(--font-display);
     font-size: clamp(2.75rem, 1.6rem + 4.3vw, 6.75rem);
     line-height: .94;
     letter-spacing: -.052em;
@@ -182,7 +194,11 @@
     align-content: center;
     min-height: clamp(110px, 20vw, 260px);
     border-radius: 10rem 10rem .4rem .4rem;
-    border: 1px solid #63705a;
+    border: 1px solid #a77c53;
+    background:
+      linear-gradient(125deg, rgb(255 220 173 / .08), transparent 48%),
+      repeating-linear-gradient(96deg, transparent 0 18px, rgb(255 220 173 / .035) 19px 20px, transparent 21px 47px),
+      #4b2e20;
     overflow: hidden;
   }
   .work-specimen::before, .work-specimen::after {
@@ -191,7 +207,7 @@
     z-index: -1;
     width: 28rem;
     height: 1px;
-    background: #697b61;
+    background: #a77c53;
     rotate: -37deg;
   }
   .work-specimen::after { translate: 0 65px; }
@@ -232,9 +248,10 @@
     border-radius: 3px;
     padding-inline: 1rem;
     font-weight: 700;
-    transition: background-color 320ms var(--work-ease), transform 320ms var(--work-ease);
+    box-shadow: 0 2px 0 #63271f;
+    transition: background-color 320ms var(--work-ease), transform 320ms var(--work-ease), box-shadow 320ms var(--work-ease);
   }
-  .work-primary:not(:disabled):hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+  .work-primary:not(:disabled):hover { background: var(--color-accent-hover); transform: translateY(-2px); box-shadow: 0 4px 0 #63271f; }
   .work-primary:not(:disabled):active { transform: translateY(1px) scale(.985); }
   .work-priorities {
     display: flex;
@@ -258,7 +275,8 @@
   }
   .work-register {
     background: var(--color-surface);
-    box-shadow: 0 1px 0 var(--work-rule), 0 10px 32px -25px #38291955;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 0 var(--work-rule), 0 12px 30px -25px #4b2e2080;
     overflow: hidden;
   }
   .work-register-bar {
@@ -274,16 +292,23 @@
   .work-register table th:last-child { text-align: end; }
   .work-register table tbody a { color: var(--color-accent-hover); }
   .work-record {
-    border-inline-start: 4px solid var(--color-accent);
+    border-inline-start: 4px solid var(--color-wood-oak);
     padding: clamp(.8rem, 2vw, 1.6rem);
     background: var(--color-surface);
+    background-image: linear-gradient(105deg, rgb(181 138 74 / .08), transparent 24%);
   }
   .work-record .work-title { font-size: clamp(1.85rem, 1rem + 3vw, 3.65rem); letter-spacing: -.05em; }
 
   .work-intake-panel {
     background: var(--color-surface);
-    border-block-start: 3px solid var(--work-deep);
+    border: 1px solid var(--color-border);
+    border-block-start: 3px solid var(--color-wood-oak);
+    box-shadow: 0 12px 30px -28px #4b2e2080;
     padding: clamp(1rem, 2vw, 1.7rem);
+  }
+
+  .work-ledger-section {
+    background-image: linear-gradient(105deg, rgb(181 138 74 / .035), transparent 25%);
   }
   .work-intake-panel h2 {
     font-size: clamp(1.15rem, 1.05rem + .6vw, 1.55rem);

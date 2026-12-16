@@ -124,7 +124,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                   setMobileMenuOpen(false);
                   setSimPanelOpen((prev) => !prev);
                 }}
-                className="work-rail-action work-touch inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#526556] px-2.5 py-1.5 text-xs font-semibold lg:w-full lg:justify-start"
+                className="work-rail-action work-touch inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#7d5232] px-2.5 py-1.5 text-xs font-semibold lg:w-full lg:justify-start"
               >
                 <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 <span className="hidden sm:inline">
@@ -158,7 +158,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                   <div className="mt-3 space-y-3 text-xs">
                     <div>
                       <span className="block font-semibold text-[#181C20] mb-1.5">
-                        Transport Mode
+                        Sumber koneksi
                       </span>
                       <div className="grid grid-cols-2 gap-1.5">
                         <button
@@ -166,22 +166,22 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                           onClick={() => handleToggleApiMode('mock')}
                           className={`min-h-[36px] rounded border px-2 py-1 font-medium ${
                             apiMode === 'mock'
-                              ? 'border-[#1D6F63] bg-[#1D6F63] text-white'
+                              ? 'border-[#7D5232] bg-[#7D5232] text-white'
                               : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#181C20]'
                           }`}
                         >
-                          Mock Engine
+                          Demo lokal
                         </button>
                         <button
                           type="button"
                           onClick={() => handleToggleApiMode('live')}
                           className={`min-h-[36px] rounded border px-2 py-1 font-medium ${
                             apiMode === 'live'
-                              ? 'border-[#1D6F63] bg-[#1D6F63] text-white'
+                              ? 'border-[#7D5232] bg-[#7D5232] text-white'
                               : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#181C20]'
                           }`}
                         >
-                          Live /api/v1
+                          Core API
                         </button>
                       </div>
                     </div>
@@ -262,7 +262,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                             className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded border border-[#C9C5BC] bg-[#F7F6F3] px-3 py-1.5 font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
                           >
                             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                            Reset Data Seed Demo
+                            Kembalikan data demo
                           </button>
                         </div>
                       </>
@@ -273,7 +273,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
             </div>
 
             {user && (
-              <div className="hidden flex-col gap-1 border-t border-[#526556] pt-3 lg:flex">
+              <div className="hidden flex-col gap-1 border-t border-[#7d5232] pt-3 lg:flex">
                 <div className="px-2 leading-snug">
                   <div className="text-sm font-semibold">{user.fullName}</div>
                   <div className="work-rail-note mt-0.5 text-[11px]">{isSupervisor ? 'Supervisor' : 'Customer Service'}</div>
@@ -299,7 +299,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                   setSimPanelOpen(false);
                   setMobileMenuOpen((prev) => !prev);
                 }}
-              className="work-rail-action inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#526556] px-3 py-2 text-xs font-semibold lg:hidden"
+              className="work-rail-action inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#7d5232] px-3 py-2 text-xs font-semibold lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
