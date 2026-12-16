@@ -1,0 +1,29 @@
+{
+  "name": "solvio-ai-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "api:types": "openapi-typescript contracts/solvio-v1.yaml -o src/api/generated/solvio-v1.d.ts",
+    "test:contract": "node --test tests/core-contract.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "openapi-fetch": "^0.14.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "openapi-typescript": "^7.8.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
