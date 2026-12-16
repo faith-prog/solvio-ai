@@ -44,8 +44,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-dvh place-items-center p-3 sm:p-6">
-      <main className="work-login grid w-full max-w-[1520px] overflow-hidden rounded-md bg-surface md:min-h-[min(800px,calc(100dvh-3rem))]">
+    <div className="grid min-h-dvh place-items-center bg-[#e9d6ba] p-3 sm:p-6" style={{ backgroundImage: "var(--wood-light)" }}>
+      <main className="work-login grid w-full max-w-[1520px] overflow-hidden bg-surface md:min-h-[min(800px,calc(100dvh-3rem))]">
         <header className="work-plate flex flex-col justify-between gap-9 p-6 sm:p-9 lg:p-14">
           <p className="text-xl font-bold tracking-[-.06em]">Solvio.AI</p>
           <div>
@@ -97,7 +97,7 @@ export function LoginPage() {
                 setError(null);
                 clearSessionNotice();
               }}
-              className="mt-1.5 block min-h-[44px] w-full rounded border border-border-strong bg-surface px-3 py-2"
+              className="mt-1.5 block min-h-[48px] w-full rounded-xl border border-border-strong bg-white/80 px-3.5 py-2.5 shadow-inner"
             >
               <option value="mock">Data demo</option>
               <option value="live">Live API (Core)</option>
@@ -115,7 +115,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@perusahaan.local"
-              className="mt-1.5 block w-full min-h-[44px] rounded border border-[#B89169] bg-white px-3 py-2 text-sm text-[#2E211A] placeholder:text-[#6B5848] focus:border-[#7D5232]"
+              className="mt-1.5 block w-full min-h-[48px] rounded-xl border border-[#B89169] bg-white px-3.5 py-2.5 text-sm text-[#2E211A] placeholder:text-[#6B5848] shadow-inner focus:border-[#7D5232]"
             />
           </div>
 
@@ -152,13 +152,13 @@ export function LoginPage() {
           <p className="mt-1 text-xs text-[#4B5563]">
             Pilih peran untuk mengisi email dan kata sandi demo.
           </p>
-          <div className="mt-3 divide-y divide-border border-y border-border">
+          <div className="mt-3 grid gap-2.5">
             {DEMO_ACCOUNTS.map((acc) => (
               <button
                 key={acc.user.id}
                 type="button"
                 onClick={() => handleQuickFill(acc.user.email, acc.password)}
-                className="flex min-h-[52px] w-full flex-wrap items-center justify-between gap-x-3 px-2 py-2 text-left hover:bg-surface-muted"
+                className="flex min-h-[56px] w-full flex-wrap items-center justify-between gap-x-3 rounded-xl border border-border bg-white/70 px-4 py-2.5 text-left shadow-sm hover:border-border-strong hover:bg-surface-muted"
               >
                 <span className="text-xs font-bold text-[#181C20]">
                   {acc.user.role === 'SUPERVISOR' ? 'Supervisor' : 'Customer Service'}

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Play, ShieldAlert } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Play, ShieldAlert, X } from 'lucide-react';
 import { solvioApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import type {
@@ -92,8 +92,9 @@ export function ProposalReviewCard({
 
   return (
     <section
+      id="proposal"
       aria-labelledby="heading-proposal"
-      className="work-ledger-section bg-surface px-4 sm:px-6"
+      className="work-ledger-section"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E0DA] pb-3">
         <div>
@@ -151,9 +152,9 @@ export function ProposalReviewCard({
       )}
 
       <div className="mt-5 space-y-5 text-sm">
-        <div>
+        <div className="rounded-xl border border-border bg-[#fdf6ea] p-4">
           <h3 className="work-label text-ink-muted">Tindakan yang disarankan</h3>
-          <p className="mt-2 text-lg font-bold tracking-tight text-ink sm:text-xl">{proposal.summary}</p>
+          <p className="mt-2 text-lg font-bold leading-snug tracking-tight text-ink">{proposal.summary}</p>
         </div>
 
         {/* Enriched Action Details */}
@@ -218,72 +219,45 @@ export function ProposalReviewCard({
 
         <div>
           <h3 className="work-label text-ink-muted">Fakta pendukung</h3>
-          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm text-ink">
+          <ul className="mt-2 space-y-1.5 text-[13px] leading-snug text-ink">
             {proposal.supportingFacts.map((fact, idx) => (
-              <li key={idx}>{fact}</li>
+              <li key={idx} className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4c612e]" aria-hidden="true" />
+                <span>{fact}</span>
+              </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-sm bg-surface-muted p-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#4B5563]">
-              Draf pesan pelanggan
-            </span>
-            <button
-              type="button"
-              onClick={() => void handleCopyMessage()}
-              className="inline-flex min-h-[32px] items-center gap-1 rounded border border-[#C9C5BC] bg-white px-2.5 text-[11px] font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
-            >
-              {copiedDraft ? (
-                <>
-                  <Check className="h-3 w-3 text-[#1D6F63]" aria-hidden="true" />
-                  <span>Tersalin</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3 w-3" aria-hidden="true" />
-                  <span>Salin</span>
-                </>
-              )}
-            </button>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#181C20]">
-            {proposal.customerMessageDraft}
-          </p>
-        </div>
-
-        {proposal.status === 'REJECTED' && proposal.rejectionReason && (
-          <div className="rounded border border-red-300 bg-red-50 p-3 text-xs text-red-900">
-            <div className="font-bold">Alasan Penolakan Supervisor:</div>
-            <p className="mt-1">{proposal.rejectionReason}</p>
-            {proposal.reviewedByEmail && (
-              <div className="mt-1 text-[11px] tabular-nums text-red-800">
-                Ditolak oleh {proposal.reviewedByEmail} pada {formatDateTime(proposal.reviewedAt)}
-              </div>
-            )}
-          </div>
-        )}
-
         {/* Supervisor Approval / Rejection Controls */}
         {canSupervisorReview && (
-          <div className="border-t border-[#E2E0DA] pt-4">
+          <div className="space-y-3 border-t border-[#ead9bf] pt-4">
+            <div role="note" className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
+              <p>
+                <strong>Perlu persetujuan Supervisor.</strong>{' '}
+                Approval akan membuat reservasi dan permintaan penggantian di sistem.
+                Ini belum mengirim barang dan belum menandai kasus selesai.
+              </p>
+            </div>
             {!rejectOpen ? (
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => void handleApprove()}
-                  className="work-primary text-sm disabled:opacity-55"
+                  className="work-approve text-sm disabled:opacity-55"
                 >
+                  <Check className="h-4 w-4" aria-hidden="true" />
                   {submitting ? 'Memproses…' : 'Setujui dan jalankan'}
                 </button>
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => setRejectOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded border border-red-300 bg-white px-4 py-2 text-xs font-semibold text-red-800 hover:bg-red-50 disabled:opacity-55"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[.7rem] border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-800 hover:bg-red-50 disabled:opacity-55"
                 >
+                  <X className="h-4 w-4" aria-hidden="true" />
                   Tolak proposal
                 </button>
               </div>
@@ -325,6 +299,46 @@ export function ProposalReviewCard({
                   </button>
                 </div>
               </form>
+            )}
+          </div>
+        )}
+
+        <div className="rounded-xl border border-border bg-surface-muted/70 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[#4B5563]">
+              Draf pesan pelanggan
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleCopyMessage()}
+              className="inline-flex min-h-[32px] items-center gap-1 rounded border border-[#C9C5BC] bg-white px-2.5 text-[11px] font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
+            >
+              {copiedDraft ? (
+                <>
+                  <Check className="h-3 w-3 text-[#1D6F63]" aria-hidden="true" />
+                  <span>Tersalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  <span>Salin</span>
+                </>
+              )}
+            </button>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#181C20]">
+            {proposal.customerMessageDraft}
+          </p>
+        </div>
+
+        {proposal.status === 'REJECTED' && proposal.rejectionReason && (
+          <div className="rounded border border-red-300 bg-red-50 p-3 text-xs text-red-900">
+            <div className="font-bold">Alasan Penolakan Supervisor:</div>
+            <p className="mt-1">{proposal.rejectionReason}</p>
+            {proposal.reviewedByEmail && (
+              <div className="mt-1 text-[11px] tabular-nums text-red-800">
+                Ditolak oleh {proposal.reviewedByEmail} pada {formatDateTime(proposal.reviewedAt)}
+              </div>
             )}
           </div>
         )}

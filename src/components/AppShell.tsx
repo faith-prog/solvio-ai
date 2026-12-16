@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useMatch, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import { FolderKanban, LogOut, Menu, PlusCircle, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { getApiMode, setApiMode, type ApiMode } from '../api/client';
 import { mockEngine, type MockSimulationFlags } from '../api/mockEngine';
 import { useAuth } from '../context/AuthContext';
@@ -75,7 +75,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
   };
 
   const navLinkClass =
-    'work-nav inline-flex min-h-[44px] items-center gap-2 rounded-sm px-3 text-sm font-semibold';
+    'work-nav inline-flex min-h-[46px] items-center gap-2.5 px-3.5 text-sm font-semibold';
 
   return (
     <div className="work-shell bg-canvas text-ink">
@@ -89,13 +89,15 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
               to="/cases"
               className="work-rail-action work-control flex min-h-[44px] items-center gap-2.5 rounded-sm py-1 pr-2 lg:px-2"
             >
-              <KitoMascot size={30} variant="badge" />
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#c49a5c]/60 bg-[#fff3dc]/10 shadow-inner">
+                <KitoMascot size={30} variant="badge" />
+              </span>
               <div className="leading-tight">
                 <span className="block text-lg font-bold tracking-[-.07em]">
                   Solvio.AI
                 </span>
                 <span className="work-rail-note hidden text-[11px] font-medium lg:block">
-                  Purnajual furnitur
+                  After-Sales Resolution
                 </span>
               </div>
             </Link>
@@ -103,11 +105,11 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
             <nav aria-label="Navigasi utama" className="hidden flex-col gap-1.5 lg:flex">
               <p className="work-label work-rail-note mb-2 px-3">Ruang kerja</p>
               <Link to="/cases" aria-current={queueCurrent} className={navLinkClass}>
-                <span className="work-index" aria-hidden="true">01</span>
-                Antrean
+                <FolderKanban className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                Antrean kasus
               </Link>
               <NavLink to="/cases/new" className={navLinkClass}>
-                <span className="work-index" aria-hidden="true">02</span>
+                <PlusCircle className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
                 Buat kasus
               </NavLink>
             </nav>
@@ -273,10 +275,15 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
             </div>
 
             {user && (
-              <div className="hidden flex-col gap-1 border-t border-[#7d5232] pt-3 lg:flex">
-                <div className="px-2 leading-snug">
-                  <div className="text-sm font-semibold">{user.fullName}</div>
-                  <div className="work-rail-note mt-0.5 text-[11px]">{isSupervisor ? 'Supervisor' : 'Customer Service'}</div>
+              <div className="hidden flex-col gap-1 rounded-2xl border border-[#c49a5c]/35 bg-[#fff3dc]/8 p-2.5 lg:flex">
+                <div className="flex items-center gap-2.5 px-1 leading-snug">
+                  <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f3e2c6] text-xs font-bold text-[#4a2b17]">
+                    {user.fullName.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-semibold">{user.fullName}</div>
+                    <div className="work-rail-note mt-0.5 text-[11px]">{isSupervisor ? 'Supervisor' : 'Customer Service'}</div>
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -352,7 +359,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
         )}
       </header>
 
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[1480px] px-4 py-6 sm:px-8 lg:px-10 lg:py-10 2xl:px-14">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[1560px] px-4 py-5 sm:px-7 lg:px-9 lg:py-8 2xl:px-12">
         {children}
       </main>
     </div>

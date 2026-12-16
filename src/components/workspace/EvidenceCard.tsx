@@ -57,7 +57,7 @@ function PrivateEvidenceThumbnail({
 
   if (loadFailed) {
     return (
-      <div className="flex h-18 w-24 shrink-0 items-center justify-center rounded border border-red-300 bg-red-50 text-[11px] text-red-800">
+      <div className="flex h-44 w-full shrink-0 items-center justify-center rounded-xl border border-red-300 bg-red-50 text-[11px] text-red-800">
         Foto tidak tersedia
       </div>
     );
@@ -66,7 +66,7 @@ function PrivateEvidenceThumbnail({
   if (!objectUrl) {
     return (
       <div
-        className="flex h-18 w-24 shrink-0 items-center justify-center rounded border border-[#E2E0DA] bg-[#F7F6F3] text-[11px] text-[#4B5563]"
+        className="flex h-44 w-full shrink-0 items-center justify-center rounded-xl border border-border bg-[#fdf6ea] text-[11px] text-[#4B5563]"
         aria-label="Memuat pratinjau evidence"
       >
         Memuat...
@@ -80,7 +80,7 @@ function PrivateEvidenceThumbnail({
       onClick={(event) => onOpenPreview(item, objectUrl, event.currentTarget)}
       aria-haspopup="dialog"
       aria-label={`Perbesar pratinjau ${item.fileName}`}
-      className="group relative h-18 w-24 shrink-0 overflow-hidden rounded border border-[#C9C5BC] bg-[#F7F6F3]"
+      className="group relative h-44 w-full shrink-0 overflow-hidden rounded-xl border border-border-strong bg-[#fdf6ea] shadow-inner"
     >
       <img
         src={objectUrl}
@@ -201,6 +201,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
 
   return (
     <section
+      id="bukti"
       aria-labelledby="heading-evidence"
       className="work-ledger-section"
     >
@@ -247,7 +248,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
           caseDetail.evidences.map((ev) => (
             <div
               key={ev.id}
-              className="flex items-start gap-3 rounded border border-[#E2E0DA] bg-[#F7F6F3] p-2.5"
+              className="flex flex-col items-stretch gap-3 rounded-xl border border-border bg-[#fdf6ea] p-3"
             >
               <PrivateEvidenceThumbnail
                 caseId={caseDetail.id}
@@ -282,7 +283,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
           className="mt-4 space-y-3 border-t border-[#E2E0DA] pt-4"
         >
           <h3 className="text-sm font-bold text-ink">Tambahkan bukti</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3">
             <div>
               <label
                 htmlFor="evidence-type-select"

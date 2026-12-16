@@ -41,6 +41,7 @@ export function ActionFulfilmentCard({
 
   return (
     <section
+      id="pelaksanaan"
       aria-labelledby="heading-action-fulfilment"
       className="work-ledger-section"
     >
@@ -63,7 +64,7 @@ export function ActionFulfilmentCard({
       )}
 
       {action.replacementRequest && (
-        <div className="mt-3.5 border-l-2 border-border-strong bg-surface p-4">
+        <div className="mt-3.5 rounded-xl border border-border border-l-4 border-l-wood-oak bg-[#fdf6ea] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-[#181C20]">
               Pengiriman komponen: <span>{action.replacementRequest.referenceCode}</span>

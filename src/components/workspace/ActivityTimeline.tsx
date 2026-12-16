@@ -33,15 +33,16 @@ export function ActivityTimeline({ events }: { events: TimelineEvent[] }) {
 
   return (
     <section
+      id="riwayat"
       aria-labelledby="heading-timeline"
-      className="work-register rounded-sm"
+      className="work-card scroll-mt-28 overflow-hidden"
     >
-      <div className="work-register-bar flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[#f7ecd9] px-5 py-4">
         <div>
           <h2 id="heading-timeline" className="text-lg font-bold tracking-tight">
             Riwayat kasus
           </h2>
-          <p className="work-rail-note mt-0.5 text-xs">
+          <p className="mt-0.5 text-xs text-ink-muted">
             {events.length} aktivitas · Terlama ke terbaru
           </p>
         </div>
@@ -61,7 +62,7 @@ export function ActivityTimeline({ events }: { events: TimelineEvent[] }) {
               onClick={() => setFilter(tab.id)}
               className={`work-touch min-h-[36px] rounded-sm border px-2.5 text-xs font-semibold ${
                 filter === tab.id
-                  ? 'border-transparent bg-[#F5EAD2] text-ink underline underline-offset-4'
+                  ? 'border-transparent bg-[#2e1a0f] text-[#f7ead2]'
                   : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#4B5563] hover:text-[#181C20]'
               }`}
             >
@@ -76,7 +77,7 @@ export function ActivityTimeline({ events }: { events: TimelineEvent[] }) {
           {events.length ? 'Tidak ada aktivitas dalam kategori ini. Pilih Semua untuk melihat riwayat.' : 'Aktivitas akan muncul saat kasus diperbarui.'}
         </p>
       ) : (
-        <ol className="work-timeline my-2 mr-4 !ml-5 xl:max-h-[calc(100dvh-13rem)] xl:overflow-y-auto xl:pr-2">
+        <ol className="work-timeline my-2 mr-4 !ml-5">
           {sortedEvents.map((evt) => (
             <li
               key={evt.id}

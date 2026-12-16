@@ -8,6 +8,7 @@ export function ContextBomCard({ caseDetail }: { caseDetail: CaseDetail }) {
 
   return (
     <section
+      id="konteks"
       aria-labelledby="heading-context-bom"
       className="work-ledger-section"
     >
@@ -20,8 +21,8 @@ export function ContextBomCard({ caseDetail }: { caseDetail: CaseDetail }) {
         </span>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-        <div className="rounded border border-[#E2E0DA] bg-[#F7F6F3] p-3">
+      <div className="mt-3.5 grid grid-cols-1 gap-3 text-xs">
+        <div className="rounded-xl border border-border bg-[#fdf6ea] p-3.5">
           <div className="font-semibold text-[#4B5563]">Pelanggan B2B &amp; Area Layanan</div>
           <div className="mt-1 text-sm font-bold text-[#181C20]">
             {caseDetail.order.customerCompany}
@@ -35,7 +36,7 @@ export function ContextBomCard({ caseDetail }: { caseDetail: CaseDetail }) {
           </div>
         </div>
 
-        <div className="rounded border border-[#E2E0DA] bg-[#F7F6F3] p-3">
+        <div className="rounded-xl border border-border bg-[#fdf6ea] p-3.5">
           <div className="font-semibold text-[#4B5563]">Item &amp; Komponen Terdampak</div>
           <div className="mt-1 text-sm font-bold text-[#181C20]">
             {caseDetail.affectedProduct.productName}
@@ -56,7 +57,7 @@ export function ContextBomCard({ caseDetail }: { caseDetail: CaseDetail }) {
         </div>
       </div>
 
-      <div className="mt-3 rounded border border-[#E2E0DA] bg-white p-3">
+      <div className="mt-3 rounded-xl border border-border bg-white/80 p-3.5">
         <div className="text-xs font-semibold text-[#4B5563]">Deskripsi Keluhan</div>
         <p className="mt-1 text-sm leading-relaxed text-[#181C20]">{caseDetail.description}</p>
       </div>
@@ -66,7 +67,7 @@ export function ContextBomCard({ caseDetail }: { caseDetail: CaseDetail }) {
           <h3 className="text-xs font-bold text-[#4B5563]">
             Daftar Komponen BOM Valid ({orderItem.sku})
           </h3>
-          <div className="mt-2 overflow-x-auto rounded border border-[#E2E0DA]">
+          <div className="mt-2 overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E2E0DA] bg-[#F7F6F3] text-[#4B5563]">

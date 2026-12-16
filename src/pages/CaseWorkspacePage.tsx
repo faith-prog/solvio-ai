@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckSquare, Play, RefreshCw } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, CheckSquare, Play, RefreshCw } from 'lucide-react';
 import { solvioApi } from '../api/client';
 import { AppShell } from '../components/AppShell';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -151,18 +151,14 @@ export function CaseWorkspacePage() {
   const showResolutionFirst =
     caseDetail?.status === 'AWAITING_APPROVAL' || caseDetail?.status === 'ACTION_IN_PROGRESS' ||
     caseDetail?.status === 'RESOLVED' || caseDetail?.status === 'CLOSED';
-  const contextSections = caseDetail ? [
-    <ContextBomCard key="context" caseDetail={caseDetail} />,
-    <EvidenceCard key="evidence" caseDetail={caseDetail} onEvidenceUploaded={fetchDetail} />,
-  ] : [];
-  const proposal = caseDetail ? <ProposalReviewCard
+  const proposal = caseDetail?.proposal ? <ProposalReviewCard
     key="proposal"
     caseDetail={caseDetail}
     onUpdated={fetchDetail}
     onStartNewInvestigation={handleStartInvestigation}
     startingNewRun={startingRun}
   /> : null;
-  const fulfilment = caseDetail ? <ActionFulfilmentCard
+  const fulfilment = caseDetail?.resolutionAction ? <ActionFulfilmentCard
     key="fulfilment"
     caseDetail={caseDetail}
     onUpdated={fetchDetail}
@@ -170,6 +166,11 @@ export function CaseWorkspacePage() {
   const resolutionSections = caseDetail?.status === 'AWAITING_APPROVAL'
     ? [proposal, fulfilment]
     : [fulfilment, proposal];
+  const investigationEvents = caseDetail
+    ? [...caseDetail.timeline]
+        .filter((evt) => evt.category === 'AGENT_EVENT' || evt.category === 'PROPOSAL_EVENT')
+        .sort((a, b) => new Date(a.occurredAt).getTime() - new Date(b.occurredAt).getTime())
+    : [];
 
   return (
     <AppShell onDataReset={() => void fetchDetail()}>
@@ -193,7 +194,7 @@ export function CaseWorkspacePage() {
         </div>
       ) : (
         <div className="space-y-5">
-          <header key={caseDetail.id} className="work-record work-entry">
+          <header id="ringkasan" key={caseDetail.id} className="work-record work-entry">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0 space-y-3">
                 <Link
@@ -212,6 +213,9 @@ export function CaseWorkspacePage() {
                   </span>
                   <CaseTypeTag caseType={caseDetail.caseType} />
                 </div>
+                <p className="line-clamp-2 max-w-[72ch] text-sm leading-relaxed text-ink-muted">
+                  {caseDetail.description}
+                </p>
                 <div className="text-xs tabular-nums text-[#4B5563]">
                   Pesanan {caseDetail.order.orderNumber} · Dibuat oleh {caseDetail.createdByEmail} pada{' '}
                   {formatDateTime(caseDetail.createdAt)}
@@ -261,46 +265,6 @@ export function CaseWorkspacePage() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <KitoMascot size={40} variant="investigator" className="shrink-0" />
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-[#181C20]">
-                      Investigasi KITO
-                    </span>
-                    {currentRun ? (
-                      <>
-                        <RunStatusBadge key={currentRun.status} status={currentRun.status} />
-                        <span className="break-all text-xs text-ink-muted">
-                          Run ID: {currentRun.id}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="rounded border border-[#D5D2CA] bg-white px-2 py-0.5 text-[11px] font-medium text-[#4B5563]">
-                        Belum dijalankan
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs text-ink-muted" aria-live="polite">
-                    {currentRun
-                      ? currentRun.currentStepLabel ||
-                        (currentRun.failureMessage ?? `Status run: ${currentRun.status}`)
-                      : 'Mulai investigasi untuk mencocokkan daftar komponen, bukti, stok, dan jadwal teknisi.'}
-                  </p>
-                </div>
-              </div>
-
-              {activeRunId && (
-                <div
-                  role="status"
-                  className="work-status inline-flex shrink-0 items-center gap-2 self-start rounded-sm border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 sm:self-auto"
-                >
-                  <span className="size-2 bg-amber-700" aria-hidden="true" />
-                  <span>Investigasi aktif</span>
-                </div>
-              )}
-            </div>
           </header>
 
           {error != null && (
@@ -311,16 +275,108 @@ export function CaseWorkspacePage() {
             />
           )}
 
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:items-start xl:gap-9">
-            <div className="min-w-0 space-y-2">
-              {showResolutionFirst
-                ? [...resolutionSections, ...contextSections]
-                : [...contextSections, proposal, fulfilment]}
+          <nav className="work-section-nav" aria-label="Bagian kasus">
+            <a href="#ringkasan">Ringkasan</a>
+            <a href="#konteks">Konteks &amp; bukti</a>
+            <a href="#investigasi">Investigasi KITO</a>
+            <a href="#proposal">Proposal</a>
+            <a href="#riwayat">Riwayat</a>
+          </nav>
+
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,.95fr)_minmax(0,1.1fr)_minmax(0,1fr)]">
+            <div className={`${showResolutionFirst ? 'order-2' : 'order-1'} min-w-0 space-y-5 lg:order-1`}>
+              <ContextBomCard caseDetail={caseDetail} />
+              <EvidenceCard caseDetail={caseDetail} onEvidenceUploaded={fetchDetail} />
             </div>
 
-            <aside className="min-w-0 xl:sticky xl:top-8">
+            <div className="order-3 min-w-0 space-y-5 lg:order-2">
+              <section id="investigasi" aria-labelledby="heading-investigasi" className="work-ledger-section">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ead9bf] pb-3">
+                  <div className="flex items-center gap-3">
+                    <KitoMascot size={38} variant="investigator" className="shrink-0" />
+                    <div>
+                      <h2 id="heading-investigasi" className="text-base font-bold text-ink">KITO — Hasil investigasi</h2>
+                      <p className="mt-0.5 text-xs text-ink-muted" aria-live="polite">
+                        {currentRun
+                          ? currentRun.currentStepLabel || (currentRun.failureMessage ?? `Status run: ${currentRun.status}`)
+                          : 'Belum dijalankan untuk kasus ini.'}
+                      </p>
+                    </div>
+                  </div>
+                  {currentRun ? (
+                    <RunStatusBadge key={currentRun.status} status={currentRun.status} />
+                  ) : (
+                    <span className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
+                      Belum dijalankan
+                    </span>
+                  )}
+                </div>
+
+                {currentRun && (
+                  <p className="mt-3 text-[11px] tabular-nums text-ink-muted">
+                    Run ID: <span className="break-all font-semibold text-ink">{currentRun.id}</span>
+                    {activeRunId ? ' · Investigasi aktif, halaman diperbarui otomatis.' : ''}
+                  </p>
+                )}
+
+                {investigationEvents.length > 0 ? (
+                  <ol className="mt-2 divide-y divide-[#ead9bf]">
+                    {investigationEvents.map((evt) => {
+                      const needsAttention = /tidak tersedia|tidak cukup|manual review|bukti tambahan|gagal|out of stock/i.test(`${evt.title} ${evt.detail ?? ''}`);
+                      return (
+                        <li key={evt.id} className="flex items-start gap-3 py-3.5">
+                          {needsAttention ? (
+                            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+                          ) : (
+                            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4c612e]" aria-hidden="true" />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                              <span className="text-sm font-bold text-ink">{evt.title}</span>
+                              <time dateTime={evt.occurredAt} className="text-[11px] tabular-nums text-ink-muted">
+                                {formatDateTime(evt.occurredAt)}
+                              </time>
+                            </div>
+                            {evt.detail && <p className="mt-1 text-xs leading-relaxed text-ink-muted">{evt.detail}</p>}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-dashed border-border-strong bg-[#fdf6ea] p-4 text-sm leading-relaxed text-ink-muted">
+                    Mulai investigasi untuk mencocokkan daftar komponen, bukti, stok gudang, dan jadwal teknisi.
+                    {canStartInvestigation && (
+                      <button
+                        type="button"
+                        disabled={startingRun}
+                        onClick={() => void handleStartInvestigation()}
+                        className="work-primary mt-3 text-xs disabled:opacity-55"
+                      >
+                        <Play className="h-4 w-4" aria-hidden="true" />
+                        <span>{startingRun ? 'Memulai investigasi…' : 'Mulai investigasi'}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </section>
+
               <ActivityTimeline events={caseDetail.timeline} />
-            </aside>
+            </div>
+
+            <div className={`${showResolutionFirst ? 'order-1' : 'order-2'} min-w-0 lg:order-3 lg:col-span-2 xl:col-span-1`}>
+              <div className="space-y-5 xl:sticky xl:top-24">
+                {resolutionSections.some(Boolean) ? resolutionSections : (
+                  <section id="proposal" aria-labelledby="heading-proposal-empty" className="work-ledger-section">
+                    <h2 id="heading-proposal-empty" className="text-base font-bold text-ink">Proposal resolusi</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Belum ada proposal. Proposal KITO akan muncul di sini setelah investigasi selesai,
+                      lengkap dengan dasar rekomendasi dan tindakan yang perlu disetujui.
+                    </p>
+                  </section>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -96,7 +96,7 @@ export function CaseQueuePage() {
               Operasi purnajual
             </p>
             <h1 className="work-title">Antrean kasus</h1>
-            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-ink-muted">
               Temukan laporan komponen dan lihat kasus mana yang perlu ditindaklanjuti.
             </p>
           </div>
@@ -128,7 +128,7 @@ export function CaseQueuePage() {
         {/* Filter Bar */}
         <section
           aria-label="Filter dan pencarian case"
-          className="py-1"
+          className="work-card p-4 sm:p-5"
         >
           <form
             onSubmit={handleSearchSubmit}
@@ -145,12 +145,12 @@ export function CaseQueuePage() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Nomor kasus, pesanan, produk, atau komponen"
-                  className="block w-full min-w-0 min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm placeholder:text-[#6B7280]"
+                  className="block w-full min-w-0 min-h-[48px] rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm shadow-inner placeholder:text-[#6B7280]"
                 />
                 <button
                   type="submit"
                   aria-label="Cari case"
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded border border-[#C9C5BC] bg-[#F7F6F3] px-3.5 text-sm font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
+                  className="inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-xl border border-border-strong bg-surface-muted px-4 text-sm font-semibold text-ink hover:bg-[#f3e2c6]"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Cari</span>
@@ -218,7 +218,7 @@ export function CaseQueuePage() {
         )}
 
         {/* Data Area */}
-        <section aria-label="Daftar kasus" aria-busy={loading} className="work-register rounded-sm">
+        <section aria-label="Daftar kasus" aria-busy={loading} className="work-register">
           <div className="work-register-bar">
             <h2 className="text-sm font-bold">Daftar laporan</h2>
             {!loading && error == null && data && (
@@ -264,22 +264,22 @@ export function CaseQueuePage() {
             <>
               {/* Desktop Table */}
               <div className="hidden xl:block overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
+                <table className="w-full min-w-[1020px] border-collapse text-left text-[13px]">
                   <thead>
                     <tr className="border-b border-[#E2E0DA] bg-[#F7F6F3] text-xs font-semibold text-[#4B5563]">
-                      <th className="px-4 py-3">Nomor kasus</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3">Pesanan &amp; klien</th>
-                      <th className="px-4 py-3">Produk</th>
-                      <th className="px-4 py-3">Komponen</th>
-                      <th className="px-4 py-3">Tipe Keluhan</th>
-                      <th className="px-4 py-3 text-right">Dibuat</th>
+                      <th className="px-3 py-3">Nomor kasus</th>
+                      <th className="px-3 py-3">Status</th>
+                      <th className="px-3 py-3">Pesanan &amp; klien</th>
+                      <th className="px-3 py-3">Produk</th>
+                      <th className="px-3 py-3">Komponen</th>
+                      <th className="px-3 py-3">Tipe Keluhan</th>
+                      <th className="px-3 py-3 text-right">Dibuat</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E0DA]">
                     {data.items.map((item) => (
                       <tr key={item.id} className="transition-colors hover:bg-canvas focus-within:bg-canvas">
-                        <td className="px-4 py-3 align-top font-semibold tabular-nums whitespace-nowrap">
+                        <td className="px-3 py-3 align-top font-semibold tabular-nums whitespace-nowrap">
                           <Link
                             to={`/cases/${item.id}`}
                             className="text-[#7B2F24] underline-offset-2 hover:underline"
@@ -287,22 +287,22 @@ export function CaseQueuePage() {
                             {item.caseNumber}
                           </Link>
                         </td>
-                        <td className="px-4 py-3 align-top">
+                        <td className="px-3 py-3 align-top">
                           <CaseStatusBadge status={item.status} />
                         </td>
-                        <td className="px-4 py-3 align-top">
+                        <td className="px-3 py-3 align-top">
                           <div className="font-medium tabular-nums text-[#181C20]">
                             {item.orderNumber ?? 'Tidak tersedia'}
                           </div>
                           <div className="text-xs text-[#4B5563]">{item.customerCompany}</div>
                         </td>
-                        <td className="px-4 py-3 align-top">
+                        <td className="px-3 py-3 align-top">
                           <div className="font-medium text-[#181C20]">{item.productName ?? 'Tidak tersedia'}</div>
                           <div className="text-xs tabular-nums text-[#4B5563]">
                             {item.productSku}
                           </div>
                         </td>
-                        <td className="px-4 py-3 align-top">
+                        <td className="px-3 py-3 align-top">
                           {item.componentName ? (
                             <>
                               <div className="font-medium text-[#181C20]">{item.componentName}</div>
@@ -316,10 +316,10 @@ export function CaseQueuePage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3 align-top whitespace-nowrap">
+                        <td className="px-3 py-3 align-top whitespace-nowrap">
                           <CaseTypeTag caseType={item.caseType} />
                         </td>
-                        <td className="px-4 py-3 align-top text-right text-xs tabular-nums text-[#4B5563] whitespace-nowrap">
+                        <td className="px-3 py-3 align-top text-right text-xs tabular-nums text-[#4B5563] whitespace-nowrap">
                           {formatDateTime(item.createdAt)}
                         </td>
                       </tr>
