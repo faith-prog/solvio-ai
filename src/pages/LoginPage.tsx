@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { safeReturnTo } from '../utils/returnTo';
 import { DEMO_ACCOUNTS } from '../api/mockData';
 import { getApiMode, setApiMode, type ApiMode } from '../api/client';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -9,6 +10,8 @@ import { useAuth } from '../context/AuthContext';
 export function LoginPage() {
   const { user, login, sessionNotice, clearSessionNotice, checkingSession } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const returnTo = safeReturnTo(searchParams.get('next'));
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,7 +22,7 @@ export function LoginPage() {
   if (checkingSession) return <main className="p-6" role="status">Memverifikasi sesi dengan Core…</main>;
 
   if (user) {
-    return <Navigate to="/cases" replace />;
+    return <Navigate to={returnTo} replace />;
   }
 
   const handleQuickFill = (demoEmail: string, demoPassword: string) => {
@@ -35,7 +38,7 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login(email, password, mode);
-      navigate('/cases', { replace: true });
+      navigate(returnTo, { replace: true });
     } catch (err) {
       setError(err);
     } finally {
@@ -47,7 +50,7 @@ export function LoginPage() {
     <div className="grid min-h-dvh place-items-center bg-[#e9d6ba] p-3 sm:p-6" style={{ backgroundImage: "var(--wood-light)" }}>
       <main className="work-login grid w-full max-w-[1520px] overflow-hidden bg-surface md:min-h-[min(800px,calc(100dvh-3rem))]">
         <header className="work-plate flex flex-col justify-between gap-9 p-6 sm:p-9 lg:p-14">
-          <p className="text-xl font-bold tracking-[-.06em]">Solvio.AI</p>
+          <Link to="/" className="text-xl font-bold tracking-[-.06em]">Solvio.AI <span className="block text-xs font-normal tracking-normal">Kembali ke WoodCraft</span></Link>
           <div>
             <h1 className="work-login-title work-entry max-w-[12ch]">Meja kerja purnajual furnitur</h1>
             <p className="work-rail-note mt-5 max-w-[39ch] text-sm leading-relaxed sm:text-base">

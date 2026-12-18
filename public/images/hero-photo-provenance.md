@@ -1,0 +1,9 @@
+# Photorealistic hero asset
+
+Asset: `woodcraft-room-photo-v2.png`, 1672 x 941 PNG. Generated with the built-in image generation tool on 2026-12-18. Not a real product photograph. Original SVG retained unused for reference. No text or website controls are embedded in the image.
+
+Prompt:
+
+Use case: photorealistic-natural. Create ONE ultra-realistic professional interior architectural photograph, wide landscape 16:9, for a warm wood furniture website hero. Absolutely no text, lettering, logo, watermark, UI, border or collage. Scene: rich real walnut vertical wall panels, organic visible imperfect wood grain; on the right a beautiful solid wood lounge chair with slim timber arms and thick natural ivory linen cushions, physically correct joinery. Round low solid wood slab coffee table in the lower center-right, small ceramic vase, natural houseplants behind chair and left edge. Pale stone floor and natural woven rug. Lighting: warm afternoon directional sunlight from left, believable soft shadows, subtle warm cabinet lighting in far right background. Authentic magazine furniture photography, 35mm camera lens, tactile linen weave, natural pores in wood, realistic highlights, gentle film grain, no plastic CGI or illustration. Composition must keep LEFT 45 percent as mostly uncluttered dark walnut wall for HTML headline; chair visible in RIGHT third, coffee table right of center. Natural proportions, quiet atmospheric high-end showroom matching reference mood, not over-staged or excessively orange. Render image only, no design mockup.
+
+Verification: image loads at natural dimensions; desktop 1440px and mobile 390px screenshots inspected; mobile document has no horizontal overflow; browser console has no warnings/errors. Image has explicit dimensions and high fetch priority. No additional motion, controls, routes, or API calls changed. Existing buttons remain HTML.

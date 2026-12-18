@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { LandingPage } from './pages/LandingPage';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CaseQueuePage } from './pages/CaseQueuePage';
 import { CaseWorkspacePage } from './pages/CaseWorkspacePage';
@@ -9,10 +10,11 @@ import { LiveCasePage } from './pages/LiveCasePage';
 import { getApiMode } from './api/client';
 
 function RequireAuth({ children }: { children: ReactNode }) {
+  const location = useLocation();
   const { user, checkingSession } = useAuth();
   if (checkingSession) return <main className="p-6" role="status">Memverifikasi sesi dengan Core…</main>;
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   }
   return <>{children}</>;
 }
@@ -26,6 +28,7 @@ export function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/cases"

@@ -2,6 +2,12 @@
 
 Workspace purnajual furnitur untuk Customer Service dan Supervisor.
 
+## WoodCraft landing
+
+`/` is a public concept storefront. Hero uses a local AI-generated photorealistic showroom (`public/images/woodcraft-room-photo-v2.png`), not a photograph of actual inventory. Product-category drawings remain concept illustrations. Search filters the three concept collections. Cart is empty and explicitly has no checkout. Configure Yours opens the Care Hub explanation; it is not a product configurator. Care CTA uses `/login?next=/cases/new` without a session, or `/cases/new` with a session. Team portal uses `/cases`. Login accepts only workspace return paths, not arbitrary external URLs.
+
+The Care Hub investigation preview is illustrative. Live evidence uploads, agent polling, proposals, and actions remain unconnected as documented below. No contract changes or internal service requests were introduced by the landing. Core upstream source commit SHA remains pending in `contracts/README.md`; it must be supplied by the backend owner, not inferred from this frontend commit.
+
 ## Menjalankan frontend
 
 Prasyarat: Node.js yang kompatibel dengan Vite 6 dan npm.

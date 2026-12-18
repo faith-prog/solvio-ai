@@ -49,6 +49,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overscroll-behavior-x: none;
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-canvas);
@@ -340,6 +341,13 @@
     border-radius: 1rem;
     box-shadow: var(--work-shadow-soft);
     overflow: hidden;
+  }
+  .work-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: auto;
+    scrollbar-color: #8a5a33 #f1e2cb;
   }
   .work-register-bar {
     display: flex;

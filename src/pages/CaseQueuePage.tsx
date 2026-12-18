@@ -263,7 +263,7 @@ export function CaseQueuePage() {
           ) : (
             <>
               {/* Desktop Table */}
-              <div className="hidden xl:block overflow-x-auto">
+              <div className="work-table-scroll hidden xl:block" role="region" aria-label="Tabel daftar kasus, geser ke samping untuk melihat semua kolom" tabIndex={0}>
                 <table className="w-full min-w-[1020px] border-collapse text-left text-[13px]">
                   <thead>
                     <tr className="border-b border-[#E2E0DA] bg-[#F7F6F3] text-xs font-semibold text-[#4B5563]">

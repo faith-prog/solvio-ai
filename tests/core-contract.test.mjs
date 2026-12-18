@@ -5,6 +5,7 @@ import { createServer } from 'vite';
 let vite;
 let createCoreApi;
 let views;
+let safeReturnTo;
 let evidenceImages;
 let mockEngine;
 
@@ -16,6 +17,7 @@ before(async () => {
   });
   ({ createCoreApi } = await vite.ssrLoadModule('/src/api/core.ts'));
   views = await vite.ssrLoadModule('/src/api/viewModels.ts');
+  ({ safeReturnTo } = await vite.ssrLoadModule('/src/utils/returnTo.ts'));
   evidenceImages = await vite.ssrLoadModule('/src/api/evidenceImage.ts');
   ({ mockEngine } = await vite.ssrLoadModule('/src/api/mockEngine.ts'));
 });
@@ -23,6 +25,12 @@ before(async () => {
 after(async () => { await vite?.close(); });
 
 const baseUrl = 'http://localhost:3000';
+test('login return path stays inside case workspace routes', () => {
+  for (const path of ['/cases', '/cases/new', '/cases/case_0102']) assert.equal(safeReturnTo(path), path);
+  for (const path of [null, 'https://evil.test', '//evil.test', '/cases/../../evil', '/cases?next=evil', '/login', '/']) {
+    assert.equal(safeReturnTo(path), '/cases');
+  }
+});
 const orderId = '00000000-0000-4000-8000-000000000001';
 const caseId = '00000000-0000-4000-8000-000000000002';
 const session = { accessToken: 'test-core-token' };
