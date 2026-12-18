@@ -12,6 +12,10 @@ Direction: a warm timber workshop around a light operational ledger. Rich walnut
 - Motion: the case file enters once, a changed status briefly settles in, and new timeline entries appear in place. Polling never restarts motion on unchanged content. Menus use a short reveal and controls give immediate press feedback. Reduced motion removes these effects, including smooth scrolling.
 - Keep the current light theme so evidence, label text, and status treatments share a stable viewing context. Reserve strong shadows for overlays; cards use a soft warm shadow.
 
+## Shared portal palette
+
+Landing and workspace share `brand-paper` (#F7EFDF), `brand-walnut` (#352316), `brand-brass` (#E8C38C), and muted ink (#675541). Workspace retains its light-oak canvas (#F1E2CB) and ivory panels (#FFFAF1) for dense records. All neutral component colors use theme tokens instead of legacy cool-gray literals. KITO artwork is unchanged. Olive means success/approval; red and amber retain their error/warning meaning. Login reuses the generated showroom photo with a dark readability overlay. Desktop and mobile navigation both link back to WoodCraft.
+
 ## WoodCraft public entry
 
 Landing `/` follows the supplied WoodCraft reference: walnut room, cream serif headline, linen surfaces, and warm brass links. ENERGY 3 / RHYTHM 3 / MOTION 2. The header overlaps the room illustration; the wave connects it to the material-benefits strip. These reference-requested shapes are intentional, not new workspace navigation.

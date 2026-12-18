@@ -22,7 +22,7 @@ export function ErrorBanner({ error, onRetryOrRefresh, onDismiss }: ErrorBannerP
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-red-900">{guidance.title}</span>
-              <code className="rounded border border-red-300 bg-white px-1.5 py-0.5 text-xs font-semibold text-red-800">
+              <code className="rounded border border-red-300 bg-surface px-1.5 py-0.5 text-xs font-semibold text-red-800">
                 {guidance.code}
               </code>
             </div>
@@ -35,7 +35,7 @@ export function ErrorBanner({ error, onRetryOrRefresh, onDismiss }: ErrorBannerP
                 <button
                   type="button"
                   onClick={onRetryOrRefresh}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-red-400 bg-white px-3 py-1.5 text-xs font-semibold text-red-900 hover:bg-red-100"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-red-400 bg-surface px-3 py-1.5 text-xs font-semibold text-red-900 hover:bg-red-100"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   {guidance.recoveryActionLabel}

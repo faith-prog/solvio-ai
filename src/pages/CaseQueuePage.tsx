@@ -135,7 +135,7 @@ export function CaseQueuePage() {
             className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end"
           >
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-              <label htmlFor="queue-search" className="block text-xs font-semibold text-[#4B5563]">
+              <label htmlFor="queue-search" className="block text-xs font-semibold text-ink-muted">
                 Cari kasus
               </label>
               <div className="mt-1 flex gap-2">
@@ -145,7 +145,7 @@ export function CaseQueuePage() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Nomor kasus, pesanan, produk, atau komponen"
-                  className="block w-full min-w-0 min-h-[48px] rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm shadow-inner placeholder:text-[#6B7280]"
+                  className="block w-full min-w-0 min-h-[48px] rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm shadow-inner placeholder:text-ink-muted"
                 />
                 <button
                   type="submit"
@@ -159,7 +159,7 @@ export function CaseQueuePage() {
             </div>
 
             <div className="min-w-0">
-              <label htmlFor="filter-status" className="block text-xs font-semibold text-[#4B5563]">
+              <label htmlFor="filter-status" className="block text-xs font-semibold text-ink-muted">
                 Status kasus
               </label>
               <select
@@ -169,7 +169,7 @@ export function CaseQueuePage() {
                   setStatus(e.target.value as CaseStatus | '');
                   setPage(1);
                 }}
-                className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
               >
                 <option value="">Semua Status</option>
                 {CASE_STATUSES.map((s) => (
@@ -181,7 +181,7 @@ export function CaseQueuePage() {
             </div>
 
             <div className="min-w-0">
-              <label htmlFor="filter-type" className="block text-xs font-semibold text-[#4B5563]">
+              <label htmlFor="filter-type" className="block text-xs font-semibold text-ink-muted">
                 Tipe keluhan
               </label>
               <select
@@ -191,7 +191,7 @@ export function CaseQueuePage() {
                   setCaseType(e.target.value as CaseType | '');
                   setPage(1);
                 }}
-                className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
               >
                 <option value="">Semua Tipe</option>
                 <option value="MISSING_COMPONENT">MISSING_COMPONENT</option>
@@ -204,7 +204,7 @@ export function CaseQueuePage() {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded border border-[#E2E0DA] bg-[#F7F6F3] px-2.5 text-xs font-semibold text-[#4B5563] hover:text-[#181C20]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded border border-border bg-surface-muted px-2.5 text-xs font-semibold text-ink-muted hover:text-ink"
                 >
                   Reset
                 </button>
@@ -226,17 +226,17 @@ export function CaseQueuePage() {
             )}
           </div>
           {loading ? (
-            <div className="p-8 text-center text-sm text-[#4B5563]" role="status">
+            <div className="p-8 text-center text-sm text-ink-muted" role="status">
               Memuat daftar case dari workspace...
             </div>
           ) : error != null ? null : !data || data.items.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="text-sm font-semibold text-[#181C20]">
+              <p className="text-sm font-semibold text-ink">
                 {hasActiveFilters
                   ? 'Tidak ada case yang sesuai dengan filter saat ini.'
                   : 'Belum ada case tercatat di antrean.'}
               </p>
-              <p className="mt-1 text-xs text-[#4B5563]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {hasActiveFilters
                   ? 'Ubah kata kunci pencarian atau reset filter untuk melihat seluruh case.'
                   : 'Buat case baru dari order pelanggan untuk memulai investigasi KITO.'}
@@ -246,7 +246,7 @@ export function CaseQueuePage() {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="inline-flex min-h-[44px] items-center rounded border border-[#C9C5BC] bg-[#F7F6F3] px-4 text-sm font-semibold text-[#181C20]"
+                    className="inline-flex min-h-[44px] items-center rounded border border-border-strong bg-surface-muted px-4 text-sm font-semibold text-ink"
                   >
                     Reset Filter
                   </button>
@@ -266,7 +266,7 @@ export function CaseQueuePage() {
               <div className="work-table-scroll hidden xl:block" role="region" aria-label="Tabel daftar kasus, geser ke samping untuk melihat semua kolom" tabIndex={0}>
                 <table className="w-full min-w-[1020px] border-collapse text-left text-[13px]">
                   <thead>
-                    <tr className="border-b border-[#E2E0DA] bg-[#F7F6F3] text-xs font-semibold text-[#4B5563]">
+                    <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-ink-muted">
                       <th className="px-3 py-3">Nomor kasus</th>
                       <th className="px-3 py-3">Status</th>
                       <th className="px-3 py-3">Pesanan &amp; klien</th>
@@ -276,13 +276,13 @@ export function CaseQueuePage() {
                       <th className="px-3 py-3 text-right">Dibuat</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E0DA]">
+                  <tbody className="divide-y divide-border">
                     {data.items.map((item) => (
                       <tr key={item.id} className="transition-colors hover:bg-canvas focus-within:bg-canvas">
                         <td className="px-3 py-3 align-top font-semibold tabular-nums whitespace-nowrap">
                           <Link
                             to={`/cases/${item.id}`}
-                            className="text-[#7B2F24] underline-offset-2 hover:underline"
+                            className="text-accent-hover underline-offset-2 hover:underline"
                           >
                             {item.caseNumber}
                           </Link>
@@ -291,27 +291,27 @@ export function CaseQueuePage() {
                           <CaseStatusBadge status={item.status} />
                         </td>
                         <td className="px-3 py-3 align-top">
-                          <div className="font-medium tabular-nums text-[#181C20]">
+                          <div className="font-medium tabular-nums text-ink">
                             {item.orderNumber ?? 'Tidak tersedia'}
                           </div>
-                          <div className="text-xs text-[#4B5563]">{item.customerCompany}</div>
+                          <div className="text-xs text-ink-muted">{item.customerCompany}</div>
                         </td>
                         <td className="px-3 py-3 align-top">
-                          <div className="font-medium text-[#181C20]">{item.productName ?? 'Tidak tersedia'}</div>
-                          <div className="text-xs tabular-nums text-[#4B5563]">
+                          <div className="font-medium text-ink">{item.productName ?? 'Tidak tersedia'}</div>
+                          <div className="text-xs tabular-nums text-ink-muted">
                             {item.productSku}
                           </div>
                         </td>
                         <td className="px-3 py-3 align-top">
                           {item.componentName ? (
                             <>
-                              <div className="font-medium text-[#181C20]">{item.componentName}</div>
-                              <div className="text-xs tabular-nums text-[#4B5563]">
+                              <div className="font-medium text-ink">{item.componentName}</div>
+                              <div className="text-xs tabular-nums text-ink-muted">
                                 {[item.componentCode, item.affectedQuantity != null ? `Jumlah: ${item.affectedQuantity}` : null].filter(Boolean).join(' · ')}
                               </div>
                             </>
                           ) : (
-                            <span className="text-xs italic text-[#4B5563]">
+                            <span className="text-xs italic text-ink-muted">
                               Komponen belum tercatat
                             </span>
                           )}
@@ -319,7 +319,7 @@ export function CaseQueuePage() {
                         <td className="px-3 py-3 align-top whitespace-nowrap">
                           <CaseTypeTag caseType={item.caseType} />
                         </td>
-                        <td className="px-3 py-3 align-top text-right text-xs tabular-nums text-[#4B5563] whitespace-nowrap">
+                        <td className="px-3 py-3 align-top text-right text-xs tabular-nums text-ink-muted whitespace-nowrap">
                           {formatDateTime(item.createdAt)}
                         </td>
                       </tr>
@@ -341,14 +341,14 @@ export function CaseQueuePage() {
                       </Link>
                       <CaseStatusBadge status={item.status} />
                     </div>
-                    <div className="text-xs text-[#4B5563] space-y-1">
+                    <div className="text-xs text-ink-muted space-y-1">
                       <div>
-                        <span className="font-semibold text-[#181C20] tabular-nums">
+                        <span className="font-semibold text-ink tabular-nums">
                           {item.orderNumber ?? 'Pesanan tidak tersedia'}
                         </span>{' '}
                         {item.customerCompany && `(${item.customerCompany})`}
                       </div>
-                      <div className="font-medium text-[#181C20]">{item.productName}</div>
+                      <div className="font-medium text-ink">{item.productName}</div>
                       <div>
                         Komponen:{' '}
                         {item.componentName
@@ -358,7 +358,7 @@ export function CaseQueuePage() {
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <CaseTypeTag caseType={item.caseType} />
-                      <span className="text-xs tabular-nums text-[#4B5563]">
+                      <span className="text-xs tabular-nums text-ink-muted">
                         {formatDateTime(item.createdAt)}
                       </span>
                     </div>
@@ -367,14 +367,14 @@ export function CaseQueuePage() {
               </div>
 
               {/* Pagination Bar */}
-              <div className="flex flex-col gap-3 border-t border-[#E2E0DA] bg-[#F7F6F3] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="text-xs text-[#4B5563] tabular-nums">
+              <div className="flex flex-col gap-3 border-t border-border bg-surface-muted px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="text-xs text-ink-muted tabular-nums">
                   Menampilkan {data.items.length} dari {data.totalItems} case (Halaman {data.page}{' '}
                   dari {data.totalPages})
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor="queue-limit" className="text-xs text-[#4B5563]">
+                  <label htmlFor="queue-limit" className="text-xs text-ink-muted">
                     Per halaman:
                   </label>
                   <select
@@ -384,7 +384,7 @@ export function CaseQueuePage() {
                       setLimit(Number(e.target.value));
                       setPage(1);
                     }}
-                    className="min-h-[38px] rounded border border-[#C9C5BC] bg-white px-2 py-1 text-xs tabular-nums text-[#181C20]"
+                    className="min-h-[38px] rounded border border-border-strong bg-surface px-2 py-1 text-xs tabular-nums text-ink"
                   >
                     <option value={5}>5</option>
                     <option value={10}>10</option>
@@ -398,7 +398,7 @@ export function CaseQueuePage() {
                       disabled={data.page <= 1}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       aria-label="Halaman sebelumnya"
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded border border-[#C9C5BC] bg-white px-2 text-xs font-medium text-[#181C20] hover:bg-[#F1EFEA] disabled:opacity-45"
+                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded border border-border-strong bg-surface px-2 text-xs font-medium text-ink hover:bg-surface-muted disabled:opacity-45"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -407,7 +407,7 @@ export function CaseQueuePage() {
                       disabled={!(data.hasNext ?? data.page < data.totalPages)}
                       onClick={() => setPage((p) => Math.min(data.totalPages, p + 1))}
                       aria-label="Halaman berikutnya"
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded border border-[#C9C5BC] bg-white px-2 text-xs font-medium text-[#181C20] hover:bg-[#F1EFEA] disabled:opacity-45"
+                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded border border-border-strong bg-surface px-2 text-xs font-medium text-ink hover:bg-surface-muted disabled:opacity-45"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>

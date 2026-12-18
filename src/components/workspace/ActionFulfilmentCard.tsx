@@ -45,12 +45,12 @@ export function ActionFulfilmentCard({
       aria-labelledby="heading-action-fulfilment"
       className="work-ledger-section"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E0DA] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div>
-          <h2 id="heading-action-fulfilment" className="text-sm font-bold text-[#181C20]">
+          <h2 id="heading-action-fulfilment" className="text-sm font-bold text-ink">
             Pelaksanaan resolusi
           </h2>
-          <div className="mt-0.5 text-xs tabular-nums text-[#4B5563]">
+          <div className="mt-0.5 text-xs tabular-nums text-ink-muted">
             Action ID: {action.id} • Dibuat {formatDateTime(action.createdAt)}
           </div>
         </div>
@@ -64,35 +64,35 @@ export function ActionFulfilmentCard({
       )}
 
       {action.replacementRequest && (
-        <div className="mt-3.5 rounded-xl border border-border border-l-4 border-l-wood-oak bg-[#fdf6ea] p-4">
+        <div className="mt-3.5 rounded-xl border border-border border-l-4 border-l-wood-oak bg-surface p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#181C20]">
+            <span className="text-xs font-bold text-ink">
               Pengiriman komponen: <span>{action.replacementRequest.referenceCode}</span>
             </span>
             <ActionStatusBadge status={action.replacementRequest.status} />
           </div>
           <dl className="mt-2.5 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
             <div>
-              <dt className="text-[#4B5563]">Komponen</dt>
-              <dd className="font-semibold text-[#181C20]">
+              <dt className="text-ink-muted">Komponen</dt>
+              <dd className="font-semibold text-ink">
                 {action.replacementRequest.componentName} ({action.replacementRequest.componentCode})
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Kuantitas &amp; Gudang</dt>
-              <dd className="font-semibold tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Kuantitas &amp; Gudang</dt>
+              <dd className="font-semibold tabular-nums text-ink">
                 {action.replacementRequest.quantity} unit • {action.replacementRequest.warehouseName}
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Waktu Permintaan</dt>
-              <dd className="tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Waktu Permintaan</dt>
+              <dd className="tabular-nums text-ink">
                 {formatDateTime(action.replacementRequest.requestedAt)}
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Waktu Diterima (Delivered)</dt>
-              <dd className="tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Waktu Diterima (Delivered)</dt>
+              <dd className="tabular-nums text-ink">
                 {formatDateTime(action.replacementRequest.deliveredAt)}
               </dd>
             </div>
@@ -103,33 +103,33 @@ export function ActionFulfilmentCard({
       {action.serviceBooking && (
         <div className="mt-3.5 border-l-2 border-border-strong bg-surface p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#181C20]">
+            <span className="text-xs font-bold text-ink">
               Jadwal teknisi: <span>{action.serviceBooking.bookingReference}</span>
             </span>
             <ActionStatusBadge status={action.serviceBooking.status} />
           </div>
           <dl className="mt-2.5 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
             <div>
-              <dt className="text-[#4B5563]">Teknisi</dt>
-              <dd className="font-semibold text-[#181C20]">
+              <dt className="text-ink-muted">Teknisi</dt>
+              <dd className="font-semibold text-ink">
                 {action.serviceBooking.technicianName}
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Area Layanan</dt>
-              <dd className="font-semibold tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Area Layanan</dt>
+              <dd className="font-semibold tabular-nums text-ink">
                 {action.serviceBooking.serviceArea}
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Jadwal Kunjungan</dt>
-              <dd className="font-semibold tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Jadwal Kunjungan</dt>
+              <dd className="font-semibold tabular-nums text-ink">
                 {action.serviceBooking.scheduledDate} ({action.serviceBooking.timeWindow})
               </dd>
             </div>
             <div>
-              <dt className="text-[#4B5563]">Waktu Selesai</dt>
-              <dd className="tabular-nums text-[#181C20]">
+              <dt className="text-ink-muted">Waktu Selesai</dt>
+              <dd className="tabular-nums text-ink">
                 {formatDateTime(action.serviceBooking.completedAt)}
               </dd>
             </div>
@@ -138,10 +138,10 @@ export function ActionFulfilmentCard({
       )}
 
       {action.status === 'IN_PROGRESS' && (
-        <div className="mt-4 border-t border-[#E2E0DA] pt-3.5">
+        <div className="mt-4 border-t border-border pt-3.5">
           {isSupervisor ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs text-ink-muted">
                 Konfirmasi secara manual setelah barang terkirim (DELIVERED) atau kunjungan teknisi selesai (COMPLETED).
               </p>
               <button
@@ -155,7 +155,7 @@ export function ActionFulfilmentCard({
               </button>
             </div>
           ) : (
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-ink-muted">
               Tindakan sedang berlangsung. Supervisor yang dapat menandainya selesai.
             </p>
           )}

@@ -93,17 +93,17 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                 <KitoMascot size={30} variant="badge" />
               </span>
               <div className="leading-tight">
-                <span className="block text-lg font-bold tracking-[-.07em]">
+                <span className="work-brand block text-xl">
                   Solvio.AI
                 </span>
                 <span className="work-rail-note hidden text-[11px] font-medium lg:block">
-                  After-Sales Resolution
+                  WoodCraft Care Portal
                 </span>
               </div>
             </Link>
 
             <nav aria-label="Navigasi utama" className="hidden flex-col gap-1.5 lg:flex">
-              <p className="work-label work-rail-note mb-2 px-3">Ruang kerja</p>
+              <Link to="/" className="work-landing-link mb-2">Kembali ke WoodCraft</Link>
               <Link to="/cases" aria-current={queueCurrent} className={navLinkClass}>
                 <FolderKanban className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
                 Antrean kasus
@@ -140,7 +140,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                   aria-label="Pengaturan API dan Simulasi MVP"
                   className="work-disclosure fixed inset-x-4 top-18 z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-md border border-border-strong bg-surface p-4 text-ink shadow-lg sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-80 lg:top-auto lg:right-auto lg:bottom-0 lg:left-full lg:ml-3"
                 >
-                  <div className="flex items-center justify-between border-b border-[#E2E0DA] pb-2.5">
+                  <div className="flex items-center justify-between border-b border-border pb-2.5">
                     <h2 className="text-sm font-bold text-ink">
                       API dan simulasi
                     </h2>
@@ -159,7 +159,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
 
                   <div className="mt-3 space-y-3 text-xs">
                     <div>
-                      <span className="block font-semibold text-[#181C20] mb-1.5">
+                      <span className="block font-semibold text-ink mb-1.5">
                         Sumber koneksi
                       </span>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -169,7 +169,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                           className={`min-h-[36px] rounded border px-2 py-1 font-medium ${
                             apiMode === 'mock'
                               ? 'border-[#7D5232] bg-[#7D5232] text-white'
-                              : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#181C20]'
+                              : 'border-border bg-surface-muted text-ink'
                           }`}
                         >
                           Demo lokal
@@ -180,7 +180,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                           className={`min-h-[36px] rounded border px-2 py-1 font-medium ${
                             apiMode === 'live'
                               ? 'border-[#7D5232] bg-[#7D5232] text-white'
-                              : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#181C20]'
+                              : 'border-border bg-surface-muted text-ink'
                           }`}
                         >
                           Core API
@@ -190,7 +190,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
 
                     {apiMode === 'mock' && (
                       <>
-                        <div className="border-t border-[#E2E0DA] pt-3">
+                        <div className="border-t border-border pt-3">
                           <label className="flex items-start gap-2">
                             <input
                               type="checkbox"
@@ -198,13 +198,13 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                               onChange={(e) =>
                                 updateSimFlag({ forceNextApproveStale: e.target.checked })
                               }
-                              className="mt-0.5 h-4 w-4 accent-[#1D6F63]"
+                              className="mt-0.5 h-4 w-4 accent-approve"
                             />
                             <span>
-                              <strong className="block text-[#181C20]">
+                              <strong className="block text-ink">
                                 Simulasi 409 PROPOSAL_STALE
                               </strong>
-                              <span className="text-[#4B5563]">
+                              <span className="text-ink-muted">
                                 Approve berikutnya mengembalikan 409 dan case kembali OPEN.
                               </span>
                             </span>
@@ -214,7 +214,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                         <div>
                           <label
                             htmlFor="sim-outcome-select"
-                            className="block font-semibold text-[#181C20] mb-1"
+                            className="block font-semibold text-ink mb-1"
                           >
                             Hasil Investigasi KITO Berikutnya
                           </label>
@@ -226,7 +226,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                                 forceNextOutcome: e.target.value as MockSimulationFlags['forceNextOutcome'],
                               })
                             }
-                            className="w-full min-h-[36px] rounded border border-[#C9C5BC] bg-white px-2 py-1 text-xs text-[#181C20]"
+                            className="w-full min-h-[36px] rounded border border-border-strong bg-surface px-2 py-1 text-xs text-ink"
                           >
                             <option value="AUTO">Otomatis sesuai BOM, bukti &amp; stok</option>
                             <option value="EVIDENCE_REQUEST">Paksa NEEDS_INPUT (Minta Evidence)</option>
@@ -237,7 +237,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                         <div>
                           <label
                             htmlFor="sim-error-select"
-                            className="block font-semibold text-[#181C20] mb-1"
+                            className="block font-semibold text-ink mb-1"
                           >
                             Simulasi Error Run Berikutnya
                           </label>
@@ -249,7 +249,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                                 forceNextRunError: (e.target.value || null) as ApiErrorCode | null,
                               })
                             }
-                            className="w-full min-h-[36px] rounded border border-[#C9C5BC] bg-white px-2 py-1 text-xs text-[#181C20]"
+                            className="w-full min-h-[36px] rounded border border-border-strong bg-surface px-2 py-1 text-xs text-ink"
                           >
                             <option value="">Normal (Tanpa error simulasi)</option>
                             <option value="RATE_LIMITED">429 RATE_LIMITED</option>
@@ -257,11 +257,11 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                           </select>
                         </div>
 
-                        <div className="border-t border-[#E2E0DA] pt-3">
+                        <div className="border-t border-border pt-3">
                           <button
                             type="button"
                             onClick={handleResetDemo}
-                            className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded border border-[#C9C5BC] bg-[#F7F6F3] px-3 py-1.5 font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
+                            className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded border border-border-strong bg-surface-muted px-3 py-1.5 font-semibold text-ink hover:bg-surface-muted"
                           >
                             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                             Kembalikan data demo
@@ -321,6 +321,7 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
         {mobileMenuOpen && (
           <div className="work-disclosure border-t border-border bg-surface px-4 py-3 text-ink lg:hidden">
             <nav aria-label="Navigasi mobile" className="flex flex-col gap-2">
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} className={navLinkClass}>Kembali ke WoodCraft</Link>
               <Link
                 to="/cases"
                 aria-current={queueCurrent}
@@ -337,17 +338,17 @@ export function AppShell({ children, onDataReset }: AppShellProps) {
                 Buat kasus
               </NavLink>
               {user && (
-                <div className="mt-1 flex items-center justify-between border-t border-[#E2E0DA] pt-3">
+                <div className="mt-1 flex items-center justify-between border-t border-border pt-3">
                   <div>
-                    <div className="text-sm font-semibold text-[#181C20]">{user.fullName}</div>
-                    <div className="text-xs text-[#4B5563]">
+                    <div className="text-sm font-semibold text-ink">{user.fullName}</div>
+                    <div className="text-xs text-ink-muted">
                       {user.email} ({isSupervisor ? 'SUPERVISOR' : 'CS'})
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#C9C5BC] px-3 text-xs font-semibold text-[#181C20]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-border-strong px-3 text-xs font-semibold text-ink"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
                     Keluar

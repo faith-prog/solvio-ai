@@ -153,24 +153,24 @@ export function CreateCasePage() {
                   value={orderQuery}
                   onChange={(e) => setOrderQuery(e.target.value)}
                   placeholder="Cari ORD-2026, nama perusahaan, atau produk..."
-                  className="block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                  className="block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
                 />
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded border border-[#C9C5BC] bg-[#F7F6F3] px-4 text-sm font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded border border-border-strong bg-surface-muted px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   Cari
                 </button>
               </form>
 
-              <div className="mt-3 divide-y divide-[#E2E0DA] rounded border border-[#E2E0DA]">
+              <div className="mt-3 divide-y divide-border rounded border border-border">
                 {searchingOrders ? (
-                  <div className="p-4 text-xs text-[#4B5563]" role="status">
+                  <div className="p-4 text-xs text-ink-muted" role="status">
                     Mencari data order...
                   </div>
                 ) : orders.length === 0 ? (
-                  <div className="p-4 text-xs text-[#4B5563]">
+                  <div className="p-4 text-xs text-ink-muted">
                     {isLive && !submittedOrderQuery
                       ? 'Masukkan nomor pesanan atau nama pelanggan untuk mencari di Core.'
                       : 'Tidak ada pesanan ditemukan untuk kata kunci tersebut.'}
@@ -185,27 +185,27 @@ export function CreateCasePage() {
                         disabled={submitting}
                         onClick={() => void handleSelectOrder(ord.id)}
                         className={`flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors ${
-                          active ? 'bg-[#1D6F63]/10' : 'bg-white hover:bg-[#F7F6F3]'
+                          active ? 'bg-approve/10' : 'bg-surface hover:bg-surface-muted'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-bold tabular-nums text-[#181C20]">
+                            <span className="text-sm font-bold tabular-nums text-ink">
                               {ord.orderNumber}
                             </span>
-                            <span className="text-xs font-medium text-[#4B5563]">
+                            <span className="text-xs font-medium text-ink-muted">
                               {ord.customerCompany}
                             </span>
                           </div>
-                          <div className="mt-0.5 truncate text-xs text-[#4B5563]">
+                          <div className="mt-0.5 truncate text-xs text-ink-muted">
                             {[ord.primaryProductName, `${ord.itemCount} item`, ord.city].filter(Boolean).join(' · ')}
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-xs tabular-nums text-[#4B5563]">
+                          <span className="text-xs tabular-nums text-ink-muted">
                             {formatShortDate(ord.orderDate)}
                           </span>
-                          {active && <Check className="h-4 w-4 text-[#1D6F63]" aria-hidden="true" />}
+                          {active && <Check className="h-4 w-4 text-approve" aria-hidden="true" />}
                         </div>
                       </button>
                     );
@@ -216,75 +216,75 @@ export function CreateCasePage() {
 
             {/* Selected Order BOM Detail */}
             <div className="work-intake-panel rounded-sm">
-              <h2 className="text-sm font-bold text-[#181C20]">
+              <h2 className="text-sm font-bold text-ink">
                 Detail Order &amp; Daftar Komponen BOM Valid
               </h2>
               {loadingOrderDetail ? (
-                <p className="mt-3 text-xs text-[#4B5563]" role="status">
+                <p className="mt-3 text-xs text-ink-muted" role="status">
                   Memuat detail order dan struktur BOM...
                 </p>
               ) : !selectedOrder ? (
-                <p className="mt-2 text-xs text-[#4B5563]">
+                <p className="mt-2 text-xs text-ink-muted">
                   Pilih salah satu order di atas untuk menampilkan item produk dan daftar komponen BOM.
                 </p>
               ) : (
                 <div className="mt-3 space-y-4">
-                  <dl className="grid grid-cols-1 gap-2 rounded border border-[#E2E0DA] bg-[#F7F6F3] p-3 text-xs sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-2 rounded border border-border bg-surface-muted p-3 text-xs sm:grid-cols-2">
                     <div>
-                      <dt className="text-[#4B5563]">Pelanggan B2B</dt>
-                      <dd className="font-semibold text-[#181C20]">
+                      <dt className="text-ink-muted">Pelanggan B2B</dt>
+                      <dd className="font-semibold text-ink">
                         {selectedOrder.customerCompany}
                         {selectedOrder.contactName && ` (${selectedOrder.contactName})`}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#4B5563]">Area Layanan</dt>
-                      <dd className="font-semibold tabular-nums text-[#181C20]">
+                      <dt className="text-ink-muted">Area Layanan</dt>
+                      <dd className="font-semibold tabular-nums text-ink">
                         {selectedOrder.serviceArea}
                       </dd>
                     </div>
                     <div className="sm:col-span-2">
-                      <dt className="text-[#4B5563]">Alamat Pengiriman</dt>
-                      <dd className="text-[#181C20]">{selectedOrder.shippingAddress ?? 'Tidak tersedia dari Core'}</dd>
+                      <dt className="text-ink-muted">Alamat Pengiriman</dt>
+                      <dd className="text-ink">{selectedOrder.shippingAddress ?? 'Tidak tersedia dari Core'}</dd>
                     </div>
                   </dl>
 
                   {selectedOrder.items.map((item) => (
-                    <div key={item.id} className="rounded border border-[#E2E0DA]">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E0DA] bg-[#F7F6F3] px-3 py-2">
+                    <div key={item.id} className="rounded border border-border">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted px-3 py-2">
                         <div>
-                          <span className="text-xs font-bold text-[#181C20]">
+                          <span className="text-xs font-bold text-ink">
                             {item.productName ?? 'Nama produk tidak tersedia'}
                           </span>
-                          <span className="ml-2 text-xs tabular-nums text-[#4B5563]">
+                          <span className="ml-2 text-xs tabular-nums text-ink-muted">
                             {item.sku}
                           </span>
                         </div>
-                        <span className="text-xs font-semibold tabular-nums text-[#181C20]">
+                        <span className="text-xs font-semibold tabular-nums text-ink">
                           Qty Order: {item.quantityOrdered}
                         </span>
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
                           <thead>
-                            <tr className="border-b border-[#E2E0DA] text-[#4B5563]">
+                            <tr className="border-b border-border text-ink-muted">
                               <th className="px-3 py-2 font-semibold">Kode BOM</th>
                               <th className="px-3 py-2 font-semibold">Nama Komponen</th>
                               <th className="px-3 py-2 font-semibold">Jalur Resolusi</th>
                               <th className="px-3 py-2 font-semibold text-right">Stok</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#E2E0DA]">
+                          <tbody className="divide-y divide-border">
                             {item.bomComponents.map((bom) => (
                               <tr key={bom.id}>
-                                <td className="px-3 py-2 font-medium tabular-nums text-[#181C20] whitespace-nowrap">
+                                <td className="px-3 py-2 font-medium tabular-nums text-ink whitespace-nowrap">
                                   {bom.code}
                                 </td>
-                                <td className="px-3 py-2 text-[#181C20]">{bom.name}</td>
-                                <td className="px-3 py-2 text-[#4B5563] whitespace-nowrap">
+                                <td className="px-3 py-2 text-ink">{bom.name}</td>
+                                <td className="px-3 py-2 text-ink-muted whitespace-nowrap">
                                   {bom.replaceability}
                                 </td>
-                                <td className="px-3 py-2 text-right font-semibold tabular-nums text-[#181C20]">
+                                <td className="px-3 py-2 text-right font-semibold tabular-nums text-ink">
                                   {bom.warehouseStockTotal ?? 'Tidak tersedia'}
                                 </td>
                               </tr>
@@ -305,7 +305,7 @@ export function CreateCasePage() {
             {loadingOrderDetail ? (
               <p className="mt-2 text-xs text-ink-muted" role="status">Menunggu detail pesanan yang dipilih.</p>
             ) : !selectedOrder ? (
-              <p className="mt-2 text-xs text-[#4B5563]">
+              <p className="mt-2 text-xs text-ink-muted">
                 Formulir akan aktif setelah Anda memilih order di panel sebelah kiri.
               </p>
             ) : (
@@ -313,7 +313,7 @@ export function CreateCasePage() {
                 <div>
                   <label
                     htmlFor="case-order-item"
-                    className="block text-xs font-semibold text-[#181C20]"
+                    className="block text-xs font-semibold text-ink"
                   >
                     Item Produk pada Order <span className="text-red-700">*</span>
                   </label>
@@ -324,7 +324,7 @@ export function CreateCasePage() {
                       setOrderItemId(e.target.value);
                       setComponentId('');
                     }}
-                    className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                    className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
                   >
                     {selectedOrder.items.map((it) => (
                       <option key={it.id} value={it.id}>
@@ -337,7 +337,7 @@ export function CreateCasePage() {
                 <div>
                   <label
                     htmlFor="case-type"
-                    className="block text-xs font-semibold text-[#181C20]"
+                    className="block text-xs font-semibold text-ink"
                   >
                     Tipe Keluhan (caseType) <span className="text-red-700">*</span>
                   </label>
@@ -345,7 +345,7 @@ export function CreateCasePage() {
                     id="case-type"
                     value={caseType}
                     onChange={(e) => setCaseType(e.target.value as CaseType)}
-                    className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                    className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
                   >
                     <option value="MISSING_COMPONENT">MISSING_COMPONENT (Komponen Hilang)</option>
                     <option value="DAMAGED_COMPONENT">DAMAGED_COMPONENT (Komponen Rusak)</option>
@@ -355,7 +355,7 @@ export function CreateCasePage() {
                 <div>
                   <label
                     htmlFor="case-component"
-                    className="block text-xs font-semibold text-[#181C20]"
+                    className="block text-xs font-semibold text-ink"
                   >
                     Komponen BOM Terdampak (Opsional)
                   </label>
@@ -363,7 +363,7 @@ export function CreateCasePage() {
                     id="case-component"
                     value={componentId}
                     onChange={(e) => setComponentId(e.target.value)}
-                    className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                    className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
                   >
                     <option value="">
                       Biarkan kosong (KITO identifikasi otomatis dari BOM)
@@ -374,7 +374,7 @@ export function CreateCasePage() {
                       </option>
                     ))}
                   </select>
-                  <p className="mt-1 text-[11px] text-[#4B5563]">
+                  <p className="mt-1 text-[11px] text-ink-muted">
                     Kosongkan jika pelanggan belum menyebutkan nama komponen secara pasti.
                   </p>
                 </div>
@@ -382,7 +382,7 @@ export function CreateCasePage() {
                 <div>
                   <label
                     htmlFor="case-qty"
-                    className="block text-xs font-semibold text-[#181C20]"
+                    className="block text-xs font-semibold text-ink"
                   >
                     Kuantitas Terdampak (min. 1) <span className="text-red-700">*</span>
                   </label>
@@ -393,7 +393,7 @@ export function CreateCasePage() {
                     required
                     value={affectedQuantity}
                     onChange={(e) => setAffectedQuantity(Math.max(1, Number(e.target.value) || 1))}
-                    className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm tabular-nums text-[#181C20]"
+                    className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-sm tabular-nums text-ink"
                   />
                 </div>
 
@@ -401,14 +401,14 @@ export function CreateCasePage() {
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="case-description"
-                      className="block text-xs font-semibold text-[#181C20]"
+                      className="block text-xs font-semibold text-ink"
                     >
                       Deskripsi Keluhan (5 hingga 2000 karakter){' '}
                       <span className="text-red-700">*</span>
                     </label>
                     <span
                       className={`text-[11px] tabular-nums ${
-                        isDescriptionValid ? 'text-[#4B5563]' : 'text-red-700 font-semibold'
+                        isDescriptionValid ? 'text-ink-muted' : 'text-red-700 font-semibold'
                       }`}
                     >
                       {trimmedLen} / 2000
@@ -423,7 +423,7 @@ export function CreateCasePage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Jelaskan kondisi komponen, nomor batch/unit jika ada, dan gejala yang dilaporkan klien..."
-                    className="mt-1 block w-full rounded border border-[#C9C5BC] bg-white px-3 py-2 text-sm text-[#181C20]"
+                    className="mt-1 block w-full rounded border border-border-strong bg-surface px-3 py-2 text-sm text-ink"
                   />
                 </div>
 

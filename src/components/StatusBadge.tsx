@@ -12,13 +12,13 @@ import type {
 type Tone = 'slate' | 'amber' | 'orange' | 'indigo' | 'crimson' | 'emerald' | 'zinc';
 
 const TONE_CLASSES: Record<Tone, string> = {
-  slate: 'bg-slate-100 text-slate-800 border-slate-300',
+  slate: 'bg-surface-muted text-ink border-border-strong',
   amber: 'bg-amber-100 text-amber-900 border-amber-300',
   orange: 'bg-orange-100 text-orange-900 border-orange-300',
-  indigo: 'bg-teal-50 text-teal-900 border-teal-300',
+  indigo: 'bg-surface-muted text-ink border-border-strong',
   crimson: 'bg-red-100 text-red-900 border-red-300',
-  emerald: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-  zinc: 'bg-zinc-100 text-zinc-700 border-zinc-300',
+  emerald: 'bg-[#edf0e5] text-approve-hover border-[#9baa7d]',
+  zinc: 'bg-surface-muted text-ink-muted border-border',
 };
 
 const CASE_STATUS_META: Record<CaseStatus, { label: string; tone: Tone }> = {
@@ -115,7 +115,7 @@ export function ActionStatusBadge({
 export function CaseTypeTag({ caseType }: { caseType: CaseType }) {
   const label = caseType === 'MISSING_COMPONENT' ? 'Komponen Hilang' : 'Komponen Rusak';
   return (
-    <span className="inline-flex items-center rounded border border-[#E2E0DA] bg-[#F7F6F3] px-2 py-0.5 text-xs font-medium text-[#181C20]">
+    <span className="inline-flex items-center rounded border border-border bg-surface-muted px-2 py-0.5 text-xs font-medium text-ink">
       {label}
     </span>
   );
@@ -123,7 +123,7 @@ export function CaseTypeTag({ caseType }: { caseType: CaseType }) {
 
 export function EvidenceTypeTag({ evidenceType }: { evidenceType: EvidenceType }) {
   return (
-    <span className="inline-flex items-center rounded border border-[#D5D2CA] bg-white px-2 py-0.5 text-xs font-medium text-[#475569]">
+    <span className="inline-flex items-center rounded border border-border bg-surface px-2 py-0.5 text-xs font-medium text-ink-muted">
       {evidenceType}
     </span>
   );

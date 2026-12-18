@@ -177,7 +177,7 @@ export function CaseWorkspacePage() {
       {loading ? (
         <div
           role="status"
-          className="rounded-md border border-[#E2E0DA] bg-white p-8 text-center text-sm text-[#4B5563]"
+          className="rounded-md border border-border bg-surface p-8 text-center text-sm text-ink-muted"
         >
           Memuat workspace investigasi case...
         </div>
@@ -185,7 +185,7 @@ export function CaseWorkspacePage() {
         <div className="space-y-4">
           <Link
             to="/cases"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D6F63] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-approve hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Kembali ke Case Queue
@@ -216,7 +216,7 @@ export function CaseWorkspacePage() {
                 <p className="line-clamp-2 max-w-[72ch] text-sm leading-relaxed text-ink-muted">
                   {caseDetail.description}
                 </p>
-                <div className="text-xs tabular-nums text-[#4B5563]">
+                <div className="text-xs tabular-nums text-ink-muted">
                   Pesanan {caseDetail.order.orderNumber} · Dibuat oleh {caseDetail.createdByEmail} pada{' '}
                   {formatDateTime(caseDetail.createdAt)}
                 </div>
@@ -246,7 +246,7 @@ export function CaseWorkspacePage() {
                     type="button"
                     disabled={closingCase}
                     onClick={() => void handleCloseCase()}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#181C20] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2F363D] disabled:opacity-55"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded bg-brand-walnut px-4 py-2 text-xs font-semibold text-surface hover:bg-wood-oak disabled:opacity-55"
                   >
                     <CheckSquare className="h-4 w-4" aria-hidden="true" />
                     <span>{closingCase ? 'Menutup kasus…' : 'Tutup kasus'}</span>
@@ -257,7 +257,7 @@ export function CaseWorkspacePage() {
                   type="button"
                   onClick={() => void fetchDetail()}
                   aria-label="Muat ulang detail case"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#C9C5BC] bg-[#F7F6F3] px-3 py-2 text-xs font-semibold text-[#181C20] hover:bg-[#F1EFEA]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-border-strong bg-surface-muted px-3 py-2 text-xs font-semibold text-ink hover:bg-surface-muted"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Muat ulang</span>
@@ -291,7 +291,7 @@ export function CaseWorkspacePage() {
 
             <div className="order-3 min-w-0 space-y-5 lg:order-2">
               <section id="investigasi" aria-labelledby="heading-investigasi" className="work-ledger-section">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ead9bf] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                   <div className="flex items-center gap-3">
                     <KitoMascot size={38} variant="investigator" className="shrink-0" />
                     <div>
@@ -306,7 +306,7 @@ export function CaseWorkspacePage() {
                   {currentRun ? (
                     <RunStatusBadge key={currentRun.status} status={currentRun.status} />
                   ) : (
-                    <span className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
+                    <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
                       Belum dijalankan
                     </span>
                   )}
@@ -344,7 +344,7 @@ export function CaseWorkspacePage() {
                     })}
                   </ol>
                 ) : (
-                  <div className="mt-4 rounded-xl border border-dashed border-border-strong bg-[#fdf6ea] p-4 text-sm leading-relaxed text-ink-muted">
+                  <div className="mt-4 rounded-xl border border-dashed border-border-strong bg-surface p-4 text-sm leading-relaxed text-ink-muted">
                     Mulai investigasi untuk mencocokkan daftar komponen, bukti, stok gudang, dan jadwal teknisi.
                     {canStartInvestigation && (
                       <button

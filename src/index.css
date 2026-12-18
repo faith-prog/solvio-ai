@@ -9,12 +9,15 @@
   --color-border: #e0c8a6;
   --color-border-strong: #c39a67;
   --color-ink: #2b1b12;
-  --color-ink-muted: #756052;
+  --color-ink-muted: #675541;
+  --color-brand-paper: #f7efdf;
+  --color-brand-walnut: #352316;
+  --color-brand-brass: #e8c38c;
   --color-accent: #9b3d2e;
   --color-accent-hover: #7b2f24;
   --color-approve: #4c612e;
   --color-approve-hover: #3d5024;
-  --color-wood-walnut: #2e1a0f;
+  --color-wood-walnut: #352316;
   --color-wood-oak: #8a5a33;
   --color-wood-brass: #c49a5c;
   --color-kito-fur: #b57644;
@@ -29,7 +32,7 @@
   --work-rule: #dcc09c;
   --work-tint: #f3e2c6;
   --work-ease: cubic-bezier(.19, 1, .22, 1);
-  --work-deep: #2e1a0f;
+  --work-deep: var(--color-brand-walnut);
   --work-light: #f7ead2;
   --work-shadow: 0 18px 42px -28px rgb(62 35 17 / .45), 0 2px 8px -4px rgb(62 35 17 / .18);
   --work-shadow-soft: 0 10px 28px -22px rgb(62 35 17 / .5), 0 1px 4px rgb(62 35 17 / .08);
@@ -104,7 +107,7 @@
     font-size: clamp(2.1rem, 1.5rem + 2.6vw, 4.1rem);
     line-height: 1;
     letter-spacing: -.055em;
-    font-weight: 700;
+    font-weight: 400;
   }
 
   .work-heading {
@@ -207,6 +210,14 @@
     border-inline-end: 1px solid #6b472c;
     box-shadow: 18px 0 36px -30px rgb(36 18 7 / .8);
   }
+  .work-plate {
+    background-image: linear-gradient(90deg, rgb(25 15 8 / .86), rgb(25 15 8 / .62)), url('/images/woodcraft-room-photo-v2.png');
+    background-size: cover;
+    background-position: 58% center;
+  }
+  .work-brand { font-family: var(--font-display); letter-spacing: -.025em; font-weight: 400; }
+  .work-landing-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .5rem; font-size: .72rem; color: var(--work-light); }
+  .work-landing-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .work-rail-action:focus-visible, .work-rail .work-nav:focus-visible { outline-color: #f1c18a; }
   .work-rail-note { color: #e3c9a4; }
   .work-rail-action { color: var(--work-light); }
@@ -261,6 +272,7 @@
     animation: work-assemble 850ms var(--work-ease);
   }
   .work-login-form > * { animation: work-enter 510ms var(--work-ease); }
+  .work-login-form > h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; }
   .work-login-form > :nth-child(2) { animation-duration: 630ms; }
   .work-login-form > :nth-child(3) { animation-duration: 760ms; }
 

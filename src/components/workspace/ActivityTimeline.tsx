@@ -63,7 +63,7 @@ export function ActivityTimeline({ events }: { events: TimelineEvent[] }) {
               className={`work-touch min-h-[36px] rounded-sm border px-2.5 text-xs font-semibold ${
                 filter === tab.id
                   ? 'border-transparent bg-[#2e1a0f] text-[#f7ead2]'
-                  : 'border-[#E2E0DA] bg-[#F7F6F3] text-[#4B5563] hover:text-[#181C20]'
+                  : 'border-border bg-surface-muted text-ink-muted hover:text-ink'
               }`}
             >
               {tab.label}
@@ -87,17 +87,17 @@ export function ActivityTimeline({ events }: { events: TimelineEvent[] }) {
                 <span className="font-semibold text-ink-muted">{CATEGORY_LABEL[evt.category]}</span>
                 <time
                   dateTime={evt.occurredAt}
-                  className="text-[11px] tabular-nums text-[#4B5563]"
+                  className="text-[11px] tabular-nums text-ink-muted"
                 >
                   {formatDateTime(evt.occurredAt)}
                 </time>
               </div>
               <div className="mt-1 text-sm font-semibold text-ink">{evt.title}</div>
               {evt.detail && (
-                <p className="mt-1 leading-relaxed text-[#4B5563]">{evt.detail}</p>
+                <p className="mt-1 leading-relaxed text-ink-muted">{evt.detail}</p>
               )}
-              <div className="mt-1.5 text-[11px] text-[#4B5563]">
-                Aktor: <span className="font-medium text-[#181C20]">{evt.actorLabel}</span>
+              <div className="mt-1.5 text-[11px] text-ink-muted">
+                Aktor: <span className="font-medium text-ink">{evt.actorLabel}</span>
               </div>
             </li>
           ))}

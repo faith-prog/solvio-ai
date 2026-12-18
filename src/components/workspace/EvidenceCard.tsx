@@ -66,7 +66,7 @@ function PrivateEvidenceThumbnail({
   if (!objectUrl) {
     return (
       <div
-        className="flex h-44 w-full shrink-0 items-center justify-center rounded-xl border border-border bg-[#fdf6ea] text-[11px] text-[#4B5563]"
+        className="flex h-44 w-full shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-[11px] text-ink-muted"
         aria-label="Memuat pratinjau evidence"
       >
         Memuat...
@@ -80,7 +80,7 @@ function PrivateEvidenceThumbnail({
       onClick={(event) => onOpenPreview(item, objectUrl, event.currentTarget)}
       aria-haspopup="dialog"
       aria-label={`Perbesar pratinjau ${item.fileName}`}
-      className="group relative h-44 w-full shrink-0 overflow-hidden rounded-xl border border-border-strong bg-[#fdf6ea] shadow-inner"
+      className="group relative h-44 w-full shrink-0 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-inner"
     >
       <img
         src={objectUrl}
@@ -90,7 +90,7 @@ function PrivateEvidenceThumbnail({
         height={72}
         className="h-full w-full object-cover"
       />
-      <span className="absolute inset-0 flex items-center justify-center bg-[#181C20]/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span className="absolute inset-0 flex items-center justify-center bg-brand-walnut/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Eye className="h-4 w-4 text-white" aria-hidden="true" />
       </span>
     </button>
@@ -205,11 +205,11 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
       aria-labelledby="heading-evidence"
       className="work-ledger-section"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[#E2E0DA] pb-3">
-        <h2 ref={evidenceHeadingRef} id="heading-evidence" tabIndex={-1} className="text-sm font-bold text-[#181C20]">
+      <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+        <h2 ref={evidenceHeadingRef} id="heading-evidence" tabIndex={-1} className="text-sm font-bold text-ink">
           Bukti dan lampiran privat
         </h2>
-        <span className="text-xs font-semibold tabular-nums text-[#4B5563]">
+        <span className="text-xs font-semibold tabular-nums text-ink-muted">
           {caseDetail.evidences.length} berkas
         </span>
       </div>
@@ -241,14 +241,14 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
       {/* Evidence List */}
       <div className="mt-3.5 space-y-2.5">
         {caseDetail.evidences.length === 0 ? (
-          <p className="rounded border border-dashed border-[#D5D2CA] bg-[#F7F6F3] px-3.5 py-4 text-xs text-[#4B5563]">
+          <p className="rounded border border-dashed border-border bg-surface-muted px-3.5 py-4 text-xs text-ink-muted">
             Belum ada berkas evidence diunggah untuk case ini.
           </p>
         ) : (
           caseDetail.evidences.map((ev) => (
             <div
               key={ev.id}
-              className="flex flex-col items-stretch gap-3 rounded-xl border border-border bg-[#fdf6ea] p-3"
+              className="flex flex-col items-stretch gap-3 rounded-xl border border-border bg-surface p-3"
             >
               <PrivateEvidenceThumbnail
                 caseId={caseDetail.id}
@@ -261,12 +261,12 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <EvidenceTypeTag evidenceType={ev.evidenceType} />
-                  <span className="truncate text-xs font-semibold text-[#181C20]">
+                  <span className="truncate text-xs font-semibold text-ink">
                     {ev.fileName}
                   </span>
                 </div>
-                {ev.note && <p className="text-xs text-[#4B5563]">{ev.note}</p>}
-                <div className="text-[11px] tabular-nums text-[#4B5563]">
+                {ev.note && <p className="text-xs text-ink-muted">{ev.note}</p>}
+                <div className="text-[11px] tabular-nums text-ink-muted">
                   {formatBytes(ev.sizeBytes)} • {ev.uploadedByEmail} •{' '}
                   {formatDateTime(ev.uploadedAt)}
                 </div>
@@ -280,14 +280,14 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
       {!isClosed && (
         <form
           onSubmit={handleUpload}
-          className="mt-4 space-y-3 border-t border-[#E2E0DA] pt-4"
+          className="mt-4 space-y-3 border-t border-border pt-4"
         >
           <h3 className="text-sm font-bold text-ink">Tambahkan bukti</h3>
           <div className="grid grid-cols-1 gap-3">
             <div>
               <label
                 htmlFor="evidence-type-select"
-                className="block text-xs font-semibold text-[#4B5563]"
+                className="block text-xs font-semibold text-ink-muted"
               >
                 Jenis Bukti (Wajib) <span className="text-red-700">*</span>
               </label>
@@ -296,7 +296,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
                 required
                 value={evidenceType}
                 onChange={(e) => setEvidenceType(e.target.value as EvidenceType)}
-                className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-xs font-medium text-[#181C20]"
+                className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-xs font-medium text-ink"
               >
                 {EVIDENCE_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -309,7 +309,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
             <div>
               <label
                 htmlFor="evidence-file-input"
-                className="block text-xs font-semibold text-[#4B5563]"
+                className="block text-xs font-semibold text-ink-muted"
               >
                 Berkas Gambar (JPEG/PNG/WebP, maks 10 MB)
               </label>
@@ -320,7 +320,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
                 accept={ALLOWED_EVIDENCE_TYPES.join(',')}
                 disabled={uploading}
                 onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
-                className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-2.5 py-2 text-xs text-[#181C20] file:mr-2 file:rounded file:border-0 file:bg-[#F1EFEA] file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-[#181C20]"
+                className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-2.5 py-2 text-xs text-ink file:mr-2 file:rounded file:border-0 file:bg-surface-muted file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-ink"
               />
             </div>
           </div>
@@ -328,7 +328,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
           <div>
             <label
               htmlFor="evidence-note-input"
-              className="block text-xs font-semibold text-[#4B5563]"
+              className="block text-xs font-semibold text-ink-muted"
             >
               Catatan Lampiran (Opsional)
             </label>
@@ -339,7 +339,7 @@ export function EvidenceCard({ caseDetail, onEvidenceUploaded }: EvidenceCardPro
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Contoh: Foto bagian engsel yang retak tampak dekat"
-              className="mt-1 block w-full min-h-[44px] rounded border border-[#C9C5BC] bg-white px-3 py-2 text-xs text-[#181C20]"
+              className="mt-1 block w-full min-h-[44px] rounded border border-border-strong bg-surface px-3 py-2 text-xs text-ink"
             />
           </div>
 
